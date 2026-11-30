@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import JsonLd from "@/components/json-ld";
 import { Badge } from "@/components/ui/badge";
-import LogoCloud from "@/components/logo-cloud";
+import MapPartners from "@/components/map-partners";
 import type { PageContent } from "@/lib/mdx";
 
 export default function Home({ latestPosts, indexContent }: { latestPosts: Post[]; indexContent: PageContent | null }) {
@@ -92,9 +92,10 @@ export default function Home({ latestPosts, indexContent }: { latestPosts: Post[
               </div>
             </div>
           </div>
-          <LogoCloud className="mt-20 max-w-3xl mx-auto" />
           </div>
         </div>
+
+        <MapPartners />
 
         {/* HLR Lookup Info Section */}
         {indexContent && (

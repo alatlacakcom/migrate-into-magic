@@ -1,5 +1,6 @@
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import ThemeSwitcher from "@/components/theme-switcher";
+import { WhatsAppIcon } from "@/components/whatsapp-button";
+import { config } from "@/lib/config";
 import { Separator } from "@/components/ui/separator";
 import {
   Instagram,
@@ -43,17 +44,10 @@ const Footer = () => {
       <div className="max-w-(--breakpoint-xl) mx-auto">
         <div className="py-12 flex flex-col sm:flex-row items-start justify-between gap-x-8 gap-y-10 px-6 xl:px-0">
           <div>
-            {/* Logo */}
-            <span
-              className="text-3xl font-extrabold bg-gradient-to-t from-black via-gray-500 to-white bg-clip-text text-transparent select-none"
-              style={{
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              alatlacak.com
-            </span>
+            <Link href="/" className="flex items-center gap-2" aria-label="AlatLacak.com">
+              <img src="/logo.svg" alt="" width={36} height={36} className="h-9 w-9 dark:invert" />
+              <span className="text-2xl font-extrabold tracking-tight">AlatLacak.com</span>
+            </Link>
 
             <ul className="mt-6 flex items-center gap-4 flex-wrap">
               {footerLinks.map(({ title, href }) => (
@@ -69,13 +63,18 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Subscribe Newsletter */}
-          <div className="max-w-xs w-full">
-            <span className="font-semibold">Tetap terhubung</span>
-            <form className="mt-6 flex items-center gap-2">
-              <Input type="email" placeholder="Masukkan email Anda" />
-              <Button>Berlangganan</Button>
-            </form>
+          <div className="w-full sm:w-auto flex flex-col gap-4">
+            <span className="font-semibold">Tampilan & bantuan</span>
+            <ThemeSwitcher />
+            <a
+              href={config.whatsapp.link()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-card-foreground transition-colors hover:bg-accent"
+            >
+              <WhatsAppIcon className="h-4 w-4 text-whatsapp" />
+              Chat WhatsApp
+            </a>
           </div>
         </div>
         <Separator />

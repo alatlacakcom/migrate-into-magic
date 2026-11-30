@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "./logo";
 import { NavMenu } from "./nav-menu";
 import { NavigationSheet } from "./navigation-sheet";
-import ThemeToggle from "../theme-toggle";
 import { useState, useEffect } from "react";
 
 interface NavbarProps {
@@ -51,7 +50,6 @@ const Navbar = ({ variant = "fixed" }: NavbarProps) => {
         <NavMenu className="hidden md:block" />
 
         <div className="flex items-center gap-3">
-          <ThemeToggle />
           {/* <Button 
             variant="outline" 
             className="hidden sm:inline-flex"

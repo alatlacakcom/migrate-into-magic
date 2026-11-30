@@ -17,6 +17,8 @@
   --color-popover-foreground: var(--popover-foreground);
 
   --color-primary: var(--primary);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
   --color-primary-foreground: var(--primary-foreground);
 
   --color-secondary: var(--secondary);
@@ -177,6 +179,8 @@
     --popover-foreground: hsl(0 0% 3.9%);
 
     --primary: hsl(0 0% 9%);
+    --whatsapp: oklch(0.63 0.17 150);
+    --whatsapp-foreground: oklch(0.99 0 0);
 
     --primary-foreground: hsl(0 0% 98%);
 
@@ -407,4 +411,20 @@ article.singlePost h3 {
 article.singlePost hr {
   margin-top: 2em !important;
   margin-bottom: 2em !important;
+}
+
+.marquee {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
 }
