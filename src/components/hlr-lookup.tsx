@@ -121,12 +121,14 @@ function BlurredValue({ value, mono }: { value: string; mono?: boolean }) {
 
 function ResultTable({
   title,
+  shortTitle,
   caption,
   valueHeading,
   icon,
   children,
 }: {
   title: string;
+  shortTitle?: string;
   caption: string;
   valueHeading: string;
   icon?: React.ReactNode;
@@ -139,13 +141,20 @@ function ResultTable({
           <caption className="sr-only">{caption}</caption>
           <thead className="bg-muted">
             <tr>
-              <th scope="col" className="w-[42%] border-b border-r border-border px-4 py-3 font-semibold text-foreground">
+              <th scope="col" className="w-[36%] border-b border-r border-border px-3 py-2.5 font-semibold text-foreground sm:w-[42%] sm:px-4 sm:py-3">
                 <span className="flex items-center gap-2">
                   {icon}
-                  {title}
+                  {shortTitle ? (
+                    <>
+                      <span className="sm:hidden">{shortTitle}</span>
+                      <span className="hidden sm:inline">{title}</span>
+                    </>
+                  ) : (
+                    title
+                  )}
                 </span>
               </th>
-              <th scope="col" className="border-b border-border px-4 py-3 font-semibold text-foreground">
+              <th scope="col" className="border-b border-border px-3 py-2.5 font-semibold text-foreground sm:px-4 sm:py-3">
                 {valueHeading}
               </th>
             </tr>
@@ -158,10 +167,11 @@ function ResultTable({
 }
 
 function ResultDetails({ result }: { result: HLRResult }) {
-  const rows: { label: string; value: React.ReactNode; mono?: boolean }[] = [
+  const rows: { label: string; short?: string; value: React.ReactNode; mono?: boolean }[] = [
     { label: "Nomor", value: result.number, mono: true },
     {
       label: "Status Nomor",
+      short: "Status",
       value: (
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-green-500" aria-hidden="true" />
@@ -170,27 +180,35 @@ function ResultDetails({ result }: { result: HLRResult }) {
       ),
     },
     { label: "Provider", value: result.provider },
-    { label: "Jenis Nomor", value: result.numberType },
+    { label: "Jenis Nomor", short: "Jenis", value: result.numberType },
     { label: "Negara", value: result.country },
     { label: "Kota", value: result.city },
-    { label: "Latitude", value: result.latitude, mono: true },
-    { label: "Longitude", value: result.longitude, mono: true },
+    { label: "Latitude", short: "Lat", value: result.latitude, mono: true },
+    { label: "Longitude", short: "Lng", value: result.longitude, mono: true },
   ];
 
   return (
     <div className="mt-4 flex flex-col gap-4 animate-fade-in">
       <ResultTable
         title="Informasi Nomor"
+        shortTitle="Info"
         caption={`Informasi nomor ${result.number}`}
         valueHeading="Detail"
         icon={<Phone className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />}
       >
-        {rows.map(({ label, value, mono }) => (
+        {rows.map(({ label, short, value, mono }) => (
           <tr key={label} className="border-b border-border bg-card last:border-b-0">
-            <th scope="row" className="border-r border-border px-4 py-3 align-top font-medium text-muted-foreground">
-              {label}
+            <th scope="row" className="border-r border-border px-3 py-2.5 align-top font-medium text-muted-foreground sm:px-4 sm:py-3">
+              {short ? (
+                <>
+                  <span className="sm:hidden">{short}</span>
+                  <span className="hidden sm:inline">{label}</span>
+                </>
+              ) : (
+                label
+              )}
             </th>
-            <td className={`break-words px-4 py-3 text-foreground ${mono ? "font-mono text-[13px]" : ""}`}>
+            <td className={`break-words px-3 py-2.5 text-foreground sm:px-4 sm:py-3 ${mono ? "font-mono text-[13px]" : ""}`}>
               {value}
             </td>
           </tr>
@@ -198,17 +216,18 @@ function ResultDetails({ result }: { result: HLRResult }) {
       </ResultTable>
 
       <ResultTable
-        title={`Tag GetContact (${result.getContactTags.length})`}
-        caption={`Tag GetContact nomor ${result.number}`}
-        valueHeading="Nama Tag"
+        title="Tag Contact"
+        shortTitle="Contact"
+        caption={`Tag contact nomor ${result.number}`}
+        valueHeading="Nama"
         icon={<Lock className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />}
       >
         {result.getContactTags.map((tag, index) => (
           <tr key={tag} className="border-b border-border bg-card last:border-b-0">
-            <th scope="row" className="border-r border-border px-4 py-3 font-medium text-muted-foreground">
-              Tag {index + 1}
+            <th scope="row" className="border-r border-border px-3 py-2.5 font-medium text-muted-foreground sm:px-4 sm:py-3">
+              # {index + 1}
             </th>
-            <td className="px-4 py-3">
+            <td className="px-3 py-2.5 sm:px-4 sm:py-3">
               <BlurredValue value={tag} />
             </td>
           </tr>
@@ -217,7 +236,7 @@ function ResultDetails({ result }: { result: HLRResult }) {
 
       <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
         <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        Semua nama tag GetContact diblur. Ini adalah data contoh, belum terhubung ke layanan HLR.
+        Semua nama tag contact diblur. Ini adalah data contoh, belum terhubung ke layanan HLR.
       </p>
     </div>
   );
@@ -247,7 +266,7 @@ export default function HLRLookup() {
   }, [phase]);
 
   const summary = result
-    ? `Ditemukan data provider, jenis nomor, negara, kota, koordinat lokasi, dan ${result.getContactTags.length} nama tag GetContact untuk nomor ini.`
+    ? `Ditemukan data provider, jenis nomor, negara, kota, koordinat lokasi, dan nama tag contact untuk nomor ini.`
     : lookupError;
   const typedSummary = useTypewriter(summary, phase === "done");
   const isTypingDone = typedSummary.length >= summary.length;
