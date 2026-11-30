@@ -6,6 +6,7 @@ export interface DemoHLRResult {
   numberType: string;
   status: string;
   country: string;
+  city: string;
   latitude: string;
   longitude: string;
   getContactTags: string[];
@@ -43,6 +44,7 @@ export function getDemoHLRResult(normalizedNumber: string): DemoHLRResult | null
     numberType: "Prabayar",
     status: "Aktif",
     country: "Indonesia",
+    city: "Jakarta",
     latitude: "210492304",
     longitude: "023002349",
     getContactTags: DEMO_GETCONTACT_TAGS,

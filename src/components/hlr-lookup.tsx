@@ -119,20 +119,40 @@ function BlurredValue({ value, mono }: { value: string; mono?: boolean }) {
   );
 }
 
-function SingleColumnTable({ title, caption, children }: { title: string; caption: string; children: React.ReactNode }) {
+function ResultTable({
+  title,
+  caption,
+  valueHeading,
+  icon,
+  children,
+}: {
+  title: string;
+  caption: string;
+  valueHeading: string;
+  icon?: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-border">
-      <table className="w-full border-collapse text-left text-sm">
-        <caption className="sr-only">{caption}</caption>
-        <thead className="bg-muted/60">
-          <tr>
-            <th scope="col" className="border-b border-border px-4 py-2.5 font-semibold text-foreground">
-              {title}
-            </th>
-          </tr>
-        </thead>
-        <tbody>{children}</tbody>
-      </table>
+    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+      <div className="overflow-x-auto">
+        <table className="w-full table-fixed border-collapse bg-card text-left text-sm">
+          <caption className="sr-only">{caption}</caption>
+          <thead className="bg-muted">
+            <tr>
+              <th scope="col" className="w-[42%] border-b border-r border-border px-4 py-3 font-semibold text-foreground">
+                <span className="flex items-center gap-2">
+                  {icon}
+                  {title}
+                </span>
+              </th>
+              <th scope="col" className="border-b border-border px-4 py-3 font-semibold text-foreground">
+                {valueHeading}
+              </th>
+            </tr>
+          </thead>
+          <tbody className="bg-card">{children}</tbody>
+        </table>
+      </div>
     </div>
   );
 }
@@ -152,39 +172,52 @@ function ResultDetails({ result }: { result: HLRResult }) {
     { label: "Provider", value: result.provider },
     { label: "Jenis Nomor", value: result.numberType },
     { label: "Negara", value: result.country },
+    { label: "Kota", value: result.city },
     { label: "Latitude", value: result.latitude, mono: true },
     { label: "Longitude", value: result.longitude, mono: true },
   ];
 
   return (
     <div className="mt-4 flex flex-col gap-4 animate-fade-in">
-      <SingleColumnTable title="Informasi Nomor" caption={`Informasi nomor ${result.number}`}>
+      <ResultTable
+        title="Informasi Nomor"
+        caption={`Informasi nomor ${result.number}`}
+        valueHeading="Detail"
+        icon={<Phone className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />}
+      >
         {rows.map(({ label, value, mono }) => (
-          <tr key={label} className="border-b border-border last:border-b-0">
-            <td className="px-4 py-2.5">
-              <span className="block text-xs text-muted-foreground">{label}</span>
-              <span className={`block text-foreground ${mono ? "font-mono text-[13px]" : ""}`}>{value}</span>
+          <tr key={label} className="border-b border-border bg-card last:border-b-0">
+            <th scope="row" className="border-r border-border px-4 py-3 align-top font-medium text-muted-foreground">
+              {label}
+            </th>
+            <td className={`break-words px-4 py-3 text-foreground ${mono ? "font-mono text-[13px]" : ""}`}>
+              {value}
             </td>
           </tr>
         ))}
-      </SingleColumnTable>
+      </ResultTable>
 
-      <SingleColumnTable
+      <ResultTable
         title={`Tag GetContact (${result.getContactTags.length})`}
         caption={`Tag GetContact nomor ${result.number}`}
+        valueHeading="Nama Tag"
+        icon={<Lock className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />}
       >
-        {result.getContactTags.map((tag) => (
-          <tr key={tag} className="border-b border-border last:border-b-0">
-            <td className="px-4 py-2.5">
+        {result.getContactTags.map((tag, index) => (
+          <tr key={tag} className="border-b border-border bg-card last:border-b-0">
+            <th scope="row" className="border-r border-border px-4 py-3 font-medium text-muted-foreground">
+              Tag {index + 1}
+            </th>
+            <td className="px-4 py-3">
               <BlurredValue value={tag} />
             </td>
           </tr>
         ))}
-      </SingleColumnTable>
+      </ResultTable>
 
-      <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
-        <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-        Tag GetContact disembunyikan. Ini adalah data contoh, belum terhubung ke layanan HLR.
+      <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
+        <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        Semua nama tag GetContact diblur. Ini adalah data contoh, belum terhubung ke layanan HLR.
       </p>
     </div>
   );
@@ -214,7 +247,7 @@ export default function HLRLookup() {
   }, [phase]);
 
   const summary = result
-    ? `Ditemukan data provider, jenis nomor, negara, koordinat lokasi, dan ${result.getContactTags.length} nama tag GetContact untuk nomor ini.`
+    ? `Ditemukan data provider, jenis nomor, negara, kota, koordinat lokasi, dan ${result.getContactTags.length} nama tag GetContact untuk nomor ini.`
     : lookupError;
   const typedSummary = useTypewriter(summary, phase === "done");
   const isTypingDone = typedSummary.length >= summary.length;
