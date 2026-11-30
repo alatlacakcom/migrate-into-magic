@@ -1,23 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
+import Home from "@/components/home";
+import { getAllPosts } from "@/lib/posts";
+import { getMdxBySlug, getPageMeta } from "@/lib/mdx";
+import { pageHead } from "@/lib/seo";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const meta = getPageMeta("index");
+
 export const Route = createFileRoute("/")({
+  head: () =>
+    pageHead({
+      title: meta?.title || "Jasa Lacak Nomor HP | Cari Lokasi HLR, All Operator | AlatLacak.com",
+      description: meta?.description || "Lacak nomor HP semua operator. Cek lokasi HLR, kode area, dan provider dengan mudah.",
+      path: "",
+    }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <Home latestPosts={getAllPosts().slice(0, 3)} indexContent={getMdxBySlug("index")} />;
 }

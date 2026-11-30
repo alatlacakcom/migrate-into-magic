@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture (migrated from Next.js/v0)
+- Blog posts and static pages are MDX files in src/content, compiled at build time by @mdx-js/rollup (see vite.config.ts); frontmatter is bundled eagerly and post bodies load lazily — Workers have no filesystem.
+- Legacy components import `@/shims/next-link` / `@/shims/next-navigation`, thin adapters over TanStack Router; new code should use TanStack Router directly.
+- HLR prefix lookup lives in src/lib/hlr.server.ts and reads operator tables with the admin client from server routes only; tables have RLS with no public policies.
+- The public URLs /api/hlr/lookup, /api/hlr, /api/og and /rss.xml are kept from the original site for external callers; do not move them.
+- tsconfig strict-index flags are relaxed because the ported code predates them.

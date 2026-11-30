@@ -1,0 +1,68 @@
+{
+ "source": "v0",
+ "capabilities": [
+  {
+   "capability": "code (pages, components, blog MDX, data tables)",
+   "source": "Next.js 15 App Router",
+   "outcome": "migrate",
+   "status": "verified",
+   "next_action": "none"
+  },
+  {
+   "capability": "static assets (public/)",
+   "source": "public/",
+   "outcome": "migrate",
+   "status": "verified",
+   "next_action": "none"
+  },
+  {
+   "capability": "schema: operator prefix tables (telkomsel, indosat, xl, tri, axis, smartfren) + rate_limit",
+   "source": "Neon Postgres",
+   "outcome": "migrate",
+   "status": "verified",
+   "next_action": "none"
+  },
+  {
+   "capability": "records: operator prefix data",
+   "source": "Neon Postgres",
+   "outcome": "migrate",
+   "status": "pending",
+   "next_action": "user exports the 6 operator tables as CSV"
+  },
+  {
+   "capability": "auth identities",
+   "source": "none",
+   "outcome": "not_applicable",
+   "status": "verified",
+   "next_action": "none - source has no user accounts"
+  },
+  {
+   "capability": "public endpoints /api/hlr/lookup, /api/hlr, /api/og, /rss.xml",
+   "source": "Next route handlers",
+   "outcome": "preserve",
+   "status": "verified",
+   "next_action": "none"
+  },
+  {
+   "capability": "secret API_SECRET_KEY",
+   "source": "env",
+   "outcome": "preserve",
+   "status": "pending",
+   "next_action": "request via secret form"
+  },
+  {
+   "capability": "Vercel Analytics / Speed Insights",
+   "source": "@vercel/*",
+   "outcome": "replace",
+   "status": "accepted",
+   "next_action": "Vercel-only; dropped"
+  },
+  {
+   "capability": "cutover: domain alatlacak.com",
+   "source": "Vercel",
+   "outcome": "cutover",
+   "status": "pending",
+   "next_action": "connect custom domain after publish"
+  }
+ ]
+}

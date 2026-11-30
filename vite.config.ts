@@ -8,11 +8,29 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import mdx from "@mdx-js/rollup";
+import remarkFrontmatter from "remark-frontmatter";
+import remarkMdxFrontmatter from "remark-mdx-frontmatter";
+import remarkGfm from "remark-gfm";
+import rehypeSlug from "rehype-slug";
+import rehypeHighlight from "rehype-highlight";
+import remarkWordStats from "./src/lib/remark-word-stats";
 
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+  },
+  vite: {
+    plugins: [
+      {
+        enforce: "pre",
+        ...mdx({
+          remarkPlugins: [remarkFrontmatter, remarkWordStats, [remarkMdxFrontmatter, { name: "frontmatter" }], remarkGfm],
+          rehypePlugins: [rehypeSlug, rehypeHighlight],
+        }),
+      },
+    ],
   },
 });
