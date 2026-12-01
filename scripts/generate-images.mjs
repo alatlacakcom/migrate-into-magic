@@ -21,15 +21,18 @@ const THUMB = { width: 1200, height: 675 };
 
 const FONT = "Arial, Helvetica, 'Liberation Sans', 'DejaVu Sans', 'Noto Sans', sans-serif";
 
+// Grey base (zinc-800) instead of near-black so the thumbnail stays legible
+// against the near-black dark-mode cards (#0A0A0A). Dependent tones (border,
+// pill) are lifted accordingly to keep contrast on the lighter backdrop.
 const COLOR = {
-  bg: "#0B0B0C",
+  bg: "#27272A",
   grid: "#FFFFFF",
   title: "#FAFAFA",
-  muted: "#A1A1AA",
-  faint: "#71717A",
-  stroke: "#26262A",
-  chipBg: "#0F0F11",
-  chipText: "#D4D4D8",
+  muted: "#D4D4D8",
+  faint: "#A1A1AA",
+  stroke: "#3F3F46",
+  chipBg: "#303035",
+  chipText: "#E4E4E7",
 };
 
 // Real brand mark, inlined from public/logo.svg (viewBox 1.5 1.5 21 21) so the
