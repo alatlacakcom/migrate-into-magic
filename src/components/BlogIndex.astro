@@ -1,0 +1,36 @@
+---
+import BlogSearch from "@/components/blog-search";
+import CTABanner from "@/components/cta-banner";
+import Footer from "@/components/Footer.astro";
+import Navbar from "@/components/navbar/navbar";
+import Section from "@/components/Section.astro";
+import type { Post } from "@/lib/posts";
+
+interface Props {
+  posts: Post[];
+  tags: string[];
+}
+
+const { posts, tags } = Astro.props;
+---
+
+<Navbar client:load />
+<main id="main" class="pt-16 xs:pt-20 sm:pt-24">
+  <Section class="px-6 sm:px-10 lg:px-16">
+    <div class="mx-auto max-w-3xl text-center">
+      <h1 class="text-4xl font-bold tracking-tight xs:text-5xl sm:text-6xl">Blog</h1>
+      <p class="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
+        Blog ini membahas segala hal tentang dunia digital — mulai dari teknologi terbaru, internet,
+        media sosial, keamanan siber, hingga tren digital marketing. Dapatkan wawasan, tips, dan
+        panduan praktis untuk mengikuti perkembangan era digital yang terus berubah.
+      </p>
+    </div>
+
+    <div class="mx-auto mt-12 w-full max-w-(--breakpoint-lg) sm:mt-16">
+      <BlogSearch client:load posts={posts} tags={tags} />
+    </div>
+  </Section>
+
+  <CTABanner client:load />
+</main>
+<Footer />

@@ -29,7 +29,7 @@ export default function MapPartners() {
       <div className="max-w-(--breakpoint-xl) mx-auto px-6 text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Powered by</p>
         <h2 id="map-partners-title" className="mt-2 text-2xl font-bold tracking-tight">
-          Map technology using Mapbox & lainnya
+          Map technology using
         </h2>
       </div>
       <div className="marquee mt-10 overflow-hidden">

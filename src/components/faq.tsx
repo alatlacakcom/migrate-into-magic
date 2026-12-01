@@ -13,7 +13,7 @@ import {
   Activity,
 } from "lucide-react";
 
-const faq = [
+export const faq = [
   {
     icon: Route,
     question: "Apa itu cek lokasi nomor berdasarkan HLR?",

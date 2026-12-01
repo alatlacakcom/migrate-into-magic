@@ -39,6 +39,8 @@ const Navbar = ({ variant = "fixed" }: NavbarProps) => {
 
   return (
     <nav
+      inert={!isVisible}
+      aria-label="Navigasi utama"
       className={`${positionClass} z-50 top-6 inset-x-4 h-14 xs:h-16 bg-background/50 backdrop-blur-xs border-[2px] border-gray-200 dark:border-blue-500/60 dark:shadow-blue-500/20 dark:shadow-lg max-w-(--breakpoint-xl) mx-auto rounded-full transition-all duration-300 ${
         isVisible ? "translate-y-0 opacity-100" : "-translate-y-20 opacity-0 pointer-events-none"
       }`}

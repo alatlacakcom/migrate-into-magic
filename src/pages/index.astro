@@ -1,0 +1,21 @@
+---
+import { getCollection } from "astro:content";
+import Home from "@/components/Home.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getAllPosts } from "@/lib/content";
+
+const latestPosts = (await getAllPosts()).slice(0, 3);
+const pages = await getCollection("pages");
+const indexEntry = pages.find((p) => p.id === "index") ?? null;
+
+const title =
+  indexEntry?.data.title ||
+  "Jasa Lacak Nomor HP | Cari Lokasi HLR, All Operator | AlatLacak.com";
+const description =
+  indexEntry?.data.description ||
+  "Lacak nomor HP semua operator. Cek lokasi HLR, kode area, dan provider dengan mudah.";
+---
+
+<Layout title={title} description={description} canonicalPath="/">
+  <Home latestPosts={latestPosts} indexEntry={indexEntry} />
+</Layout>

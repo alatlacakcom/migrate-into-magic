@@ -1,0 +1,16 @@
+---
+import { getCollection } from "astro:content";
+import MdxRenderer from "@/components/MdxRenderer.astro";
+import PageLayout from "@/components/PageLayout.astro";
+import Layout from "@/layouts/Layout.astro";
+
+const entry = (await getCollection("pages")).find((p) => p.id === "contact");
+const title = entry?.data.title || "AlatLacak.com";
+const description = entry?.data.description || "";
+---
+
+<Layout title={title} description={description} canonicalPath="/contact">
+  <PageLayout title={title}>
+    {entry && <MdxRenderer entry={entry} />}
+  </PageLayout>
+</Layout>

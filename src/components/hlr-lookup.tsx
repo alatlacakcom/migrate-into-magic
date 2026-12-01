@@ -70,7 +70,7 @@ function useTypewriter(text: string, enabled: boolean, speed = 18) {
 function AssistantAvatar({ pulsing }: { pulsing?: boolean }) {
   return (
     <div
-      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-500 text-white ${pulsing ? "animate-pulse" : ""}`}
+      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-500 text-primary-foreground ${pulsing ? "animate-pulse" : ""}`}
       aria-hidden="true"
     >
       <Sparkles className="h-4 w-4" />
@@ -88,7 +88,7 @@ function ThinkingSteps({ activeStep }: { activeStep: number }) {
         return (
           <li key={step} className="flex items-center gap-2.5 text-sm animate-fade-in">
             {isDone ? (
-              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-blue-500 text-white">
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-blue-500 text-primary-foreground">
                 <Check className="h-3 w-3" aria-hidden="true" />
               </span>
             ) : (
@@ -208,7 +208,7 @@ function ResultDetails({ result }: { result: HLRResult }) {
                 label
               )}
             </th>
-            <td className={`break-words px-3 py-2.5 text-foreground sm:px-4 sm:py-3 ${mono ? "font-mono text-[13px]" : ""}`}>
+            <td className={`wrap-break-word px-3 py-2.5 text-foreground sm:px-4 sm:py-3 ${mono ? "font-mono text-[13px]" : ""}`}>
               {value}
             </td>
           </tr>
@@ -349,7 +349,7 @@ export default function HLRLookup() {
   if (!isMounted) {
     return (
       <div className="w-full" aria-hidden="true">
-        <div className="h-[132px] rounded-3xl border bg-background/80 animate-pulse" />
+        <div className="h-33 rounded-3xl border bg-background/80 animate-pulse" />
       </div>
     );
   }
@@ -364,7 +364,7 @@ export default function HLRLookup() {
       <form
         id="hlr-tracker"
         onSubmit={handleSubmit}
-        className="scroll-mt-32 rounded-3xl border border-border bg-background p-3 sm:p-4 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] transition-all duration-200 focus-within:border-neutral-400 focus-within:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.25)] dark:bg-neutral-900 dark:shadow-[0_8px_30px_-12px_rgba(217,119,87,0.25)] dark:focus-within:border-blue-700 dark:focus-within:shadow-[0_10px_40px_-10px_rgba(217,119,87,0.35)]"
+        className="scroll-mt-32 rounded-3xl border border-border bg-background p-3 sm:p-4 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] transition-all duration-200 focus-within:border-neutral-400 focus-within:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.25)] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_8px_30px_-12px_rgba(217,119,87,0.25)] dark:focus-within:border-blue-700 dark:focus-within:shadow-[0_10px_40px_-10px_rgba(217,119,87,0.35)]"
       >
         <label htmlFor="hlr-phone-input" className="sr-only">
           Masukkan nomor HP untuk cek lokasi HLR
@@ -399,7 +399,7 @@ export default function HLRLookup() {
             type="submit"
             disabled={!canSubmit}
             aria-label={isThinking ? "Sedang menganalisis" : "Cari nomor"}
-            className="inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-blue-500 text-white shadow-sm transition-all hover:bg-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none disabled:cursor-not-allowed"
+            className="inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-blue-500 text-primary-foreground shadow-sm transition-all hover:bg-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none disabled:cursor-not-allowed"
           >
             {isThinking ? (
               <span className="h-3.5 w-3.5 rounded-sm bg-current" aria-hidden="true" />

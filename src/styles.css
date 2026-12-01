@@ -405,6 +405,12 @@
   animation: fade-in 0.5s ease-out;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in {
+    animation: none;
+  }
+}
+
 
 article.singlePost h3 {
   margin-top: 2em !important;

@@ -1,6 +1,4 @@
-import { Link as RouterLink } from "@tanstack/react-router";
-import type { AnchorHTMLAttributes, ReactNode } from "react";
-import { forwardRef } from "react";
+import { forwardRef, type AnchorHTMLAttributes, type ReactNode } from "react";
 
 type Props = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   href: string;
@@ -10,23 +8,14 @@ type Props = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   replace?: boolean;
 };
 
-// Compatibility Link: keeps next/link's `href` API on top of TanStack Router.
+// Compatibility Link kept from the previous Next.js/TanStack code base. In the
+// static Astro build every navigation is a plain document request, so this is a
+// thin wrapper around an anchor element.
 const Link = forwardRef<HTMLAnchorElement, Props>(function Link(
-  { href, prefetch: _p, scroll: _s, replace, ...rest },
+  { href, prefetch: _p, scroll: _s, replace: _r, ...rest },
   ref,
 ) {
-  const external = /^(https?:|mailto:|tel:|#)/.test(href) || rest.target === "_blank";
-  if (external) return <a ref={ref} href={href} {...rest} />;
-  const [path = "/", hash] = href.split("#");
-  return (
-    <RouterLink
-      ref={ref}
-      to={path as string}
-      {...(hash ? { hash } : {})}
-      {...(replace ? { replace } : {})}
-      {...(rest as Record<string, unknown>)}
-    />
-  );
+  return <a ref={ref} href={href} {...rest} />;
 });
 
 export default Link;

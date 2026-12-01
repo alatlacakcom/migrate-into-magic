@@ -1,0 +1,28 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import PhoneTable from "@/components/mdx/PhoneTableIsland.astro";
+import PhoneTableFromJson from "@/components/mdx/PhoneTableFromJsonIsland.astro";
+import DataTableFromJson from "@/components/mdx/DataTableFromJsonIsland.astro";
+import TikTokTableFromJson from "@/components/mdx/TikTokTableFromJsonIsland.astro";
+import YouTubeTableFromJson from "@/components/mdx/YouTubeTableFromJsonIsland.astro";
+import InstagramTableFromJson from "@/components/mdx/InstagramTableFromJsonIsland.astro";
+
+interface Props {
+  entry: CollectionEntry<"blog"> | CollectionEntry<"pages">;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry as CollectionEntry<"blog">);
+
+// MDX bodies reference these components without imports, so they are injected here.
+const components = {
+  PhoneTable,
+  PhoneTableFromJson,
+  DataTableFromJson,
+  TikTokTableFromJson,
+  YouTubeTableFromJson,
+  InstagramTableFromJson,
+};
+---
+
+<Content components={components} />

@@ -1,0 +1,63 @@
+---
+import { getCollection } from "astro:content";
+import BlogPost from "@/components/BlogPost.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getAllPosts, getEntryLocales, getRelatedPosts, parseEntryId } from "@/lib/content";
+import { SITE_URL } from "@/lib/site";
+
+export async function getStaticPaths() {
+  const [entries, posts] = await Promise.all([getCollection("blog"), getAllPosts()]);
+  const visible = entries.filter((e) => e.data.draft !== true);
+
+  const paths = [];
+  for (const entry of visible) {
+    const { slug, lang } = parseEntryId(entry.id);
+    if (lang !== "id") continue;
+    const post = posts.find((p) => p.slug === slug && p.lang === "id");
+    if (!post) continue;
+    paths.push({
+      params: { slug },
+      props: {
+        entry,
+        post,
+        relatedPosts: getRelatedPosts(posts, post, 3),
+        availableLocales: await getEntryLocales(slug),
+      },
+    });
+  }
+  return paths;
+}
+
+const { entry, post, relatedPosts, availableLocales } = Astro.props;
+
+const canonicalPath = `/blog/${post.slug}`;
+const alternates = [
+  { hreflang: "id", href: `${SITE_URL}${canonicalPath}` },
+  ...(availableLocales.includes("en")
+    ? [{ hreflang: "en", href: `${SITE_URL}${canonicalPath}/en` }]
+    : []),
+  { hreflang: "x-default", href: `${SITE_URL}${canonicalPath}` },
+];
+const image = post.ogImage.startsWith("http")
+  ? post.ogImage
+  : `${SITE_URL}${post.ogImage}`;
+---
+
+<Layout
+  title={post.title}
+  description={post.excerpt}
+  canonicalPath={canonicalPath}
+  type="article"
+  publishedTime={post.date}
+  image={image}
+  alternates={alternates}
+  lang="id"
+>
+  <BlogPost
+    entry={entry}
+    post={post}
+    locale="id"
+    relatedPosts={relatedPosts}
+    availableLocales={availableLocales}
+  />
+</Layout>

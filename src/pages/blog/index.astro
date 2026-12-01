@@ -1,0 +1,18 @@
+---
+import BlogIndex from "@/components/BlogIndex.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getAllPosts, getAllTags } from "@/lib/content";
+
+const posts = await getAllPosts();
+const tags = getAllTags(posts);
+
+const description =
+  "Kumpulan artikel seputar teknologi, internet, media sosial, keamanan digital, dan tren digital marketing, plus panduan praktis seputar HLR dan nomor HP Indonesia.";
+
+const title =
+  "Blog AlatLacak - Artikel Teknologi, Internet & Keamanan Digital";
+---
+
+<Layout title={title} description={description} canonicalPath="/blog">
+  <BlogIndex posts={posts} tags={tags} />
+</Layout>

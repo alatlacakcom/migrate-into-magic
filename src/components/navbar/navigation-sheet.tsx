@@ -39,10 +39,10 @@ export const NavigationSheet = () => {
           </Button> */}
           <Button 
             className="w-full"
-            aria-label="Cek Lokasi"
+            aria-label="Lacak lokasi nomor"
             asChild
           >
-            <a href="/about">Cek Lokasi</a>
+            <a href="https://track.alatlacak.com">Lacak Lokasi</a>
           </Button>
         </div>
       </SheetContent>
