@@ -15,6 +15,7 @@ import HlrMap from "@/components/hlr-map";
 import {
   hasCoordinates,
   hlrErrorMessage,
+  hlrMapMark,
   isHlrNotFound,
   validatePhoneNumber,
   type HlrData,
@@ -159,8 +160,8 @@ function ResultDetails({ data }: { data: HlrData }) {
 }
 
 function SourceBadges({ data }: { data: HlrData }) {
-  const markLabel =
-    data.map_mark === "📍" ? "Live Ceebydith" : data.map_mark === "🗺️" ? "Database Neon" : null;
+  const mark = hlrMapMark(data);
+  const markLabel = mark === "📍" ? "Live Ceebydith" : mark === "🗺️" ? "Database Neon" : null;
 
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2 animate-fade-in">
@@ -170,9 +171,9 @@ function SourceBadges({ data }: { data: HlrData }) {
       <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-1 text-xs font-medium text-foreground/80">
         cached: {String(data.cached ?? false)}
       </span>
-      {markLabel && (
+      {mark && markLabel && (
         <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-1 text-xs font-medium text-foreground/80">
-          <span aria-hidden="true">{data.map_mark}</span>
+          <span aria-hidden="true">{mark}</span>
           {markLabel}
         </span>
       )}
@@ -181,7 +182,7 @@ function SourceBadges({ data }: { data: HlrData }) {
 }
 
 function tooltipLines(data: HlrData): string[] {
-  if (data.map_mark === "📍") {
+  if (hlrMapMark(data) === "📍") {
     return [`Operator: ${data.operator ?? "—"}`, `HLR: ${data.hlr ?? data.location ?? "—"}`];
   }
   return [
@@ -193,6 +194,8 @@ function tooltipLines(data: HlrData): string[] {
 }
 
 function LocationSection({ data }: { data: HlrData }) {
+  const mark = hlrMapMark(data);
+
   if (hasCoordinates(data)) {
     return (
       <div className="mt-4 flex flex-col gap-2 animate-fade-in">
@@ -203,13 +206,13 @@ function LocationSection({ data }: { data: HlrData }) {
         <HlrMap
           latitude={data.latitude}
           longitude={data.longitude}
-          mapMark={data.map_mark}
+          mapMark={mark}
           title={data.phone}
           lines={tooltipLines(data)}
         />
         <p className="text-xs text-muted-foreground">
           Koordinat {data.latitude}, {data.longitude} ·{" "}
-          {data.map_mark === "📍"
+          {mark === "📍"
             ? "Marker live Ceebydith"
             : "Marker database Neon (koordinat ibu kota kabupaten/kota)"}
         </p>

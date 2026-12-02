@@ -48,6 +48,17 @@ export function hlrErrorMessage(code: string | undefined): string {
   return ERROR_MESSAGES[code] ?? "Terjadi kesalahan, coba lagi.";
 }
 
+/**
+ * map_mark tidak selalu dikirim API, jadi turunkan dari source:
+ * "Manual" = database Neon (🗺️), sumber lain = live Ceebydith (📍).
+ */
+export function hlrMapMark(data: HlrData): "📍" | "🗺️" | null {
+  if (data.map_mark === "📍" || data.map_mark === "🗺️") return data.map_mark;
+  if (data.source === "Manual") return "🗺️";
+  if (data.source) return "📍";
+  return null;
+}
+
 /** Nomor tidak ditemukan bukan error: success true dengan operator/HLR kosong. */
 export function isHlrNotFound(data: HlrData): boolean {
   return !data.operator && !data.hlr && !data.location;
