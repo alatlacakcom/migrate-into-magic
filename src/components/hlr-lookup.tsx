@@ -111,24 +111,19 @@ function ResultDetails({ data }: { data: HlrData }) {
 
   const rows: { label: string; short?: string; value: React.ReactNode; mono?: boolean }[] = [
     { label: "Nomor", value: data.phone, mono: true },
-    ...(data.operator ? [{ label: "Operator", value: data.operator }] : []),
-    ...(data.original_operator
-      ? [{ label: "Operator Asli", short: "Asli", value: data.original_operator }]
-      : []),
-    ...(hlr && hlr !== city ? [{ label: "HLR", value: hlr }] : []),
-    ...(city && city !== province ? [{ label: "Kota/Kabupaten", short: "Kota", value: city }] : []),
-    ...(province ? [{ label: "Provinsi", value: province }] : []),
-    ...(data.country ? [{ label: "Negara", value: data.country }] : []),
-    ...(data.network_type
-      ? [{ label: "Jenis Jaringan", short: "Jaringan", value: data.network_type }]
-      : []),
-    ...(data.sim_card ? [{ label: "SIM Card", short: "SIM", value: data.sim_card }] : []),
-    ...(data.ported !== null && data.ported !== undefined
-      ? [{ label: "Ported", value: data.ported ? "Ya" : "Tidak" }]
-      : []),
-    ...(data.checked_at
-      ? [{ label: "Terakhir Dicek", short: "Dicek", value: formatCheckedAt(data.checked_at) }]
-      : []),
+    { label: "Operator", value: data.operator ?? "—" },
+    { label: "Operator Asli", short: "Asli", value: data.original_operator ?? "—" },
+    { label: "HLR", value: hlr ?? "—" },
+    { label: "Kota/Kabupaten", short: "Kota", value: city ?? "—" },
+    { label: "Provinsi", value: province ?? "—" },
+    { label: "Negara", value: data.country ?? "—" },
+    { label: "Jenis Jaringan", short: "Jaringan", value: data.network_type ?? "—" },
+    { label: "SIM Card", short: "SIM", value: data.sim_card ?? "—" },
+    {
+      label: "Ported",
+      value: data.ported === null || data.ported === undefined ? "—" : data.ported ? "Ya" : "Tidak",
+    },
+    { label: "Terakhir Dicek", short: "Dicek", value: formatCheckedAt(data.checked_at) },
   ];
 
   return (
@@ -163,29 +158,6 @@ function ResultDetails({ data }: { data: HlrData }) {
           </tr>
         ))}
       </ResultTable>
-    </div>
-  );
-}
-
-function SourceBadges({ data }: { data: HlrData }) {
-  const mark = hlrMapMark(data);
-  const markLabel = mark === "📍" ? "Live" : mark === "🗺️" ? "Database Neon" : null;
-
-  return (
-    <div className="mt-3 flex flex-wrap items-center gap-2 animate-fade-in">
-      <span
-        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-1 text-xs font-medium text-foreground/80"
-        title={`cached: ${String(Boolean(data.cached))}`}
-      >
-        cached: <span aria-hidden="true">{data.cached ? "🟢" : "⚪"}</span>
-        <span className="sr-only">{data.cached ? "true" : "false"}</span>
-      </span>
-      {mark && markLabel && (
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-1 text-xs font-medium text-foreground/80">
-          <span aria-hidden="true">{mark}</span>
-          {markLabel}
-        </span>
-      )}
     </div>
   );
 }
@@ -501,7 +473,6 @@ export default function HLRLookup() {
                     .
                   </p>
 
-                  <SourceBadges data={data} />
                   <ResultDetails data={data} />
                   <LocationSection data={data} />
                 </>
