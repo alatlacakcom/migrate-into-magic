@@ -8,10 +8,13 @@ export interface HlrData {
   location: string | null;
   province: string | null;
   sim_card: string | null;
+  sim_type?: string | null;
   latitude: number | null;
   longitude: number | null;
   network_type: string | null;
   ported: boolean | null;
+  number_status: boolean | null;
+  coords_estimated?: boolean | null;
   source: string | null;
   map_mark: string | null;
   cached: boolean | null;

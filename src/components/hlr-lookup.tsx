@@ -12,6 +12,7 @@ import {
   Clock,
 } from "lucide-react";
 import HlrMap from "@/components/hlr-map";
+import HlrResultTable from "@/components/hlr-result-table";
 import {
   hasCoordinates,
   hlrErrorMessage,
@@ -19,8 +20,6 @@ import {
   hlrOperatorName,
   hlrPlaceName,
   isHlrNotFound,
-  normalizeOperatorName,
-  normalizeSimCard,
   validatePhoneNumber,
   type GeoResponse,
   type GeoResult,
@@ -45,116 +44,6 @@ function AssistantAvatar({ pulsing }: { pulsing?: boolean }) {
   );
 }
 
-function ResultTable({
-  title,
-  shortTitle,
-  caption,
-  valueHeading,
-  icon,
-  children,
-}: {
-  title: string;
-  shortTitle?: string;
-  caption: string;
-  valueHeading: string;
-  icon?: React.ReactNode;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-      <div className="overflow-x-auto">
-        <table className="w-full table-fixed border-collapse bg-card text-left text-sm">
-          <caption className="sr-only">{caption}</caption>
-          <thead className="bg-muted">
-            <tr>
-              <th
-                scope="col"
-                className="w-[36%] border-b border-r border-border px-3 py-2.5 font-semibold text-foreground sm:w-[42%] sm:px-4 sm:py-3"
-              >
-                <span className="flex items-center gap-2">
-                  {icon}
-                  {shortTitle ? (
-                    <>
-                      <span className="sm:hidden">{shortTitle}</span>
-                      <span className="hidden sm:inline">{title}</span>
-                    </>
-                  ) : (
-                    title
-                  )}
-                </span>
-              </th>
-              <th
-                scope="col"
-                className="border-b border-border px-3 py-2.5 font-semibold text-foreground sm:px-4 sm:py-3"
-              >
-                {valueHeading}
-              </th>
-            </tr>
-          </thead>
-          <tbody className="bg-card">{children}</tbody>
-        </table>
-      </div>
-    </div>
-  );
-}
-
-function ResultDetails({ data, geoProvince }: { data: HlrData; geoProvince?: string | null }) {
-  const city = hlrPlaceName(data.location, data.country) ?? hlrPlaceName(data.hlr, data.country);
-  const hlr = hlrPlaceName(data.hlr, data.country);
-  const province = data.province?.trim() || geoProvince?.trim() || null;
-
-  const rows: { label: string; short?: string; value: React.ReactNode; mono?: boolean }[] = [
-    { label: "Nomor", value: data.phone, mono: true },
-    { label: "Operator", value: hlrOperatorName(data) ?? "—" },
-    { label: "Operator Asli", short: "Asli", value: normalizeOperatorName(data.original_operator) ?? "—" },
-    { label: "HLR", value: hlr ?? "—" },
-    { label: "Kota/Kabupaten", short: "Kota", value: city ?? "—" },
-    { label: "Provinsi", value: province ?? "—" },
-    { label: "Negara", value: data.country ?? "—" },
-    { label: "Jenis Jaringan", short: "Jaringan", value: data.network_type ?? "—" },
-    { label: "SIM Card", short: "SIM", value: normalizeSimCard(data.sim_card) ?? "—" },
-    {
-      label: "Ported",
-      value: data.ported === null || data.ported === undefined ? "—" : data.ported ? "Ya" : "Tidak",
-    },
-  ];
-
-  return (
-    <div className="mt-4 flex flex-col gap-4 animate-fade-in">
-      <ResultTable
-        title="Informasi Nomor"
-        shortTitle="Info"
-        caption={`Informasi nomor ${data.phone}`}
-        valueHeading="Detail"
-        icon={<Phone className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />}
-      >
-        {rows.map(({ label, short, value, mono }) => (
-          <tr key={label} className="border-b border-border bg-card last:border-b-0">
-            <th
-              scope="row"
-              className="border-r border-border px-3 py-2.5 align-top font-medium text-muted-foreground sm:px-4 sm:py-3"
-            >
-              {short ? (
-                <>
-                  <span className="sm:hidden">{short}</span>
-                  <span className="hidden sm:inline">{label}</span>
-                </>
-              ) : (
-                label
-              )}
-            </th>
-            <td
-              className={`wrap-break-word px-3 py-2.5 text-foreground sm:px-4 sm:py-3 ${mono ? "font-mono text-[13px]" : ""}`}
-            >
-              {value}
-            </td>
-          </tr>
-        ))}
-      </ResultTable>
-    </div>
-  );
-}
-
 function analysisSentence(data: HlrData, geoProvince?: string | null): string {
   const operator = hlrOperatorName(data);
   const area = hlrPlaceName(data.location, data.country) ?? hlrPlaceName(data.hlr, data.country);
@@ -164,6 +53,8 @@ function analysisSentence(data: HlrData, geoProvince?: string | null): string {
     : "Berdasarkan analisis data HLR, operator nomor ini tidak dapat diidentifikasi";
   if (area) sentence += ` dengan perkiraan area ${area}`;
   if (province && province.toLowerCase() !== area?.toLowerCase()) sentence += `, ${province}`;
+  if (data.number_status === true) sentence += " dan berstatus aktif";
+  else if (data.number_status === false) sentence += " dan berstatus tidak aktif";
   return `${sentence}.`;
 }
 
@@ -183,7 +74,11 @@ function tooltipLines(data: HlrData): string[] {
 function LocationSection({ data, geo }: { data: HlrData; geo: GeoResult | null }) {
   const mark = hlrMapMark(data);
   const coords = hasCoordinates(data)
-    ? { latitude: data.latitude, longitude: data.longitude, estimated: false }
+    ? {
+        latitude: data.latitude,
+        longitude: data.longitude,
+        estimated: Boolean(data.coords_estimated),
+      }
     : geo
       ? { latitude: geo.latitude, longitude: geo.longitude, estimated: true }
       : null;
@@ -498,7 +393,7 @@ export default function HLRLookup() {
                     {analysisSentence(data, geo?.province)}
                   </p>
 
-                  <ResultDetails data={data} geoProvince={geo?.province} />
+                  <HlrResultTable data={data} geoProvince={geo?.province} />
                   <LocationSection data={data} geo={geo} />
                 </>
               )}
