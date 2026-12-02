@@ -20,7 +20,10 @@ import {
   hlrPlaceName,
   isHlrNotFound,
   normalizeOperatorName,
+  normalizeSimCard,
   validatePhoneNumber,
+  type GeoResponse,
+  type GeoResult,
   type HlrData,
   type HlrResponse,
 } from "@/lib/hlr";
@@ -95,10 +98,10 @@ function ResultTable({
   );
 }
 
-function ResultDetails({ data }: { data: HlrData }) {
+function ResultDetails({ data, geoProvince }: { data: HlrData; geoProvince?: string | null }) {
   const city = hlrPlaceName(data.location, data.country) ?? hlrPlaceName(data.hlr, data.country);
   const hlr = hlrPlaceName(data.hlr, data.country);
-  const province = data.province?.trim() || null;
+  const province = data.province?.trim() || geoProvince?.trim() || null;
 
   const rows: { label: string; short?: string; value: React.ReactNode; mono?: boolean }[] = [
     { label: "Nomor", value: data.phone, mono: true },
@@ -109,7 +112,7 @@ function ResultDetails({ data }: { data: HlrData }) {
     { label: "Provinsi", value: province ?? "—" },
     { label: "Negara", value: data.country ?? "—" },
     { label: "Jenis Jaringan", short: "Jaringan", value: data.network_type ?? "—" },
-    { label: "SIM Card", short: "SIM", value: data.sim_card ?? "—" },
+    { label: "SIM Card", short: "SIM", value: normalizeSimCard(data.sim_card) ?? "—" },
     {
       label: "Ported",
       value: data.ported === null || data.ported === undefined ? "—" : data.ported ? "Ya" : "Tidak",
@@ -152,10 +155,10 @@ function ResultDetails({ data }: { data: HlrData }) {
   );
 }
 
-function analysisSentence(data: HlrData): string {
+function analysisSentence(data: HlrData, geoProvince?: string | null): string {
   const operator = hlrOperatorName(data);
   const area = hlrPlaceName(data.location, data.country) ?? hlrPlaceName(data.hlr, data.country);
-  const province = data.province?.trim() || null;
+  const province = data.province?.trim() || geoProvince?.trim() || null;
   let sentence = operator
     ? `Berdasarkan analisis data HLR, nomor ini terdaftar pada operator ${operator}`
     : "Berdasarkan analisis data HLR, operator nomor ini tidak dapat diidentifikasi";
@@ -177,10 +180,15 @@ function tooltipLines(data: HlrData): string[] {
   ];
 }
 
-function LocationSection({ data }: { data: HlrData }) {
+function LocationSection({ data, geo }: { data: HlrData; geo: GeoResult | null }) {
   const mark = hlrMapMark(data);
+  const coords = hasCoordinates(data)
+    ? { latitude: data.latitude, longitude: data.longitude, estimated: false }
+    : geo
+      ? { latitude: geo.latitude, longitude: geo.longitude, estimated: true }
+      : null;
 
-  if (hasCoordinates(data)) {
+  if (coords) {
     return (
       <div className="mt-4 flex flex-col gap-2 animate-fade-in">
         <h3 className="flex items-center gap-2 text-sm font-medium text-foreground">
@@ -188,15 +196,17 @@ function LocationSection({ data }: { data: HlrData }) {
           Lokasi di peta
         </h3>
         <HlrMap
-          latitude={data.latitude}
-          longitude={data.longitude}
+          latitude={coords.latitude}
+          longitude={coords.longitude}
           mapMark={mark}
           title={data.phone}
           lines={tooltipLines(data)}
         />
         <p className="text-xs text-muted-foreground">
-          Koordinat {data.latitude}, {data.longitude} · Perkiraan lokasi area HLR, bukan
-          posisi GPS real-time.
+          Koordinat {coords.latitude}, {coords.longitude} ·{" "}
+          {coords.estimated
+            ? "Perkiraan lokasi berdasarkan nama kota/kabupaten, bukan posisi GPS real-time."
+            : "Perkiraan lokasi area HLR, bukan posisi GPS real-time."}
         </p>
       </div>
     );
@@ -216,6 +226,7 @@ export default function HLRLookup() {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [submittedNumber, setSubmittedNumber] = useState("");
   const [data, setData] = useState<HlrData | null>(null);
+  const [geo, setGeo] = useState<GeoResult | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState("");
   const [lookupError, setLookupError] = useState("");
@@ -258,6 +269,7 @@ export default function HLRLookup() {
 
     setSubmittedNumber(phoneNumber.trim());
     setData(null);
+    setGeo(null);
     setLookupError("");
     setPhase("loading");
 
@@ -275,7 +287,23 @@ export default function HLRLookup() {
       }
 
       if (payload?.success) {
-        setData(payload.data);
+        const result = payload.data;
+        setData(result);
+
+        const place =
+          hlrPlaceName(result.location, result.country) ??
+          hlrPlaceName(result.hlr, result.country);
+        if ((!hasCoordinates(result) || !result.province?.trim()) && place) {
+          fetch(`/api/geo?q=${encodeURIComponent(place)}`, {
+            signal: controller.signal,
+            headers: { Accept: "application/json" },
+          })
+            .then((res) => res.json() as Promise<GeoResponse>)
+            .then((geoPayload) => {
+              if (geoPayload.success) setGeo(geoPayload.data);
+            })
+            .catch(() => {});
+        }
       } else {
         const code = payload && !payload.success ? payload.error?.code : undefined;
         let message = hlrErrorMessage(code);
@@ -309,6 +337,7 @@ export default function HLRLookup() {
     abortRef.current = null;
     setPhase("idle");
     setData(null);
+    setGeo(null);
     setLookupError("");
     setSubmittedNumber("");
     setPhoneNumber("");
@@ -466,11 +495,11 @@ export default function HLRLookup() {
               {phase === "done" && !lookupError && data && !notFound && (
                 <>
                   <p className="mt-2 text-sm leading-relaxed text-foreground/90">
-                    {analysisSentence(data)}
+                    {analysisSentence(data, geo?.province)}
                   </p>
 
-                  <ResultDetails data={data} />
-                  <LocationSection data={data} />
+                  <ResultDetails data={data} geoProvince={geo?.province} />
+                  <LocationSection data={data} geo={geo} />
                 </>
               )}
 

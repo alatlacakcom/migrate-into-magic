@@ -30,6 +30,15 @@ export interface HlrFailure {
 
 export type HlrResponse = HlrSuccess | HlrFailure;
 
+export interface GeoResult {
+  latitude: number;
+  longitude: number;
+  province: string | null;
+  city: string | null;
+}
+
+export type GeoResponse = { success: true; data: GeoResult } | { success: false; error: { code: string } };
+
 const ERROR_MESSAGES: Record<string, string> = {
   INVALID_PHONE: "Format nomor tidak valid.",
   MISSING_PHONE: "Format nomor tidak valid.",
@@ -87,6 +96,37 @@ export function normalizeOperatorName(value: string | null): string | null {
 /** Operator tampilan: nama ternormalisasi, fallback ke nilai mentah. */
 export function hlrOperatorName(data: HlrData): string | null {
   return normalizeOperatorName(data.operator);
+}
+
+/**
+ * Normalisasi nama produk SIM card per segmen (dipisah "/").
+ * Hanya merapikan ejaan yang dikenal — nilai spesifik tidak bisa
+ * ditebak dari data HLR, jadi null tetap null.
+ */
+const SIM_CARD_ALIASES: [RegExp, string][] = [
+  [/simpati/i, "SIMPATI"],
+  [/halo/i, "HALO"],
+  [/kartu\s*as/i, "KartuAS"],
+  [/\btri\b|hutchison/i, "Tri"],
+  [/by\.?u/i, "by.U"],
+  [/axis/i, "Axis"],
+  [/im3|impin|icare/i, "IM3"],
+];
+
+export function normalizeSimCard(value: string | null): string | null {
+  if (!value) return null;
+  const parts = value
+    .split("/")
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (!parts.length) return null;
+  const normalized = parts.map((part) => {
+    for (const [pattern, name] of SIM_CARD_ALIASES) {
+      if (pattern.test(part)) return name;
+    }
+    return part;
+  });
+  return [...new Set(normalized)].join(" / ");
 }
 
 /** "Jember, Indonesia" -> "Jember": buang akhiran negara dari hlr/location. */
