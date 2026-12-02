@@ -171,48 +171,43 @@ export default function HlrResultTable({
     const simCard = normalizeSimCard(data.sim_card);
     const simType = data.sim_type?.trim() || null;
 
+    const operatorValue = operator ? (
+      <span className={operatorChipClass(operator)}>{operator}</span>
+    ) : (
+      <span className="text-muted-foreground">—</span>
+    );
+
+    const cityValue = city ? (
+      <span className="inline-flex items-center gap-1.5">
+        {city}
+        {mark && (
+          <span aria-hidden="true" title={markLabel ?? undefined}>
+            {mark}
+          </span>
+        )}
+        {markLabel && <span className="sr-only">({markLabel})</span>}
+      </span>
+    ) : (
+      <span className="text-muted-foreground">—</span>
+    );
+
+    const simValue = simCard ? (
+      <span className="inline-flex flex-col">
+        <span>{simCard}</span>
+        {simType && <span className="text-xs text-muted-foreground">{simType}</span>}
+      </span>
+    ) : (
+      <span className="text-muted-foreground">—</span>
+    );
+
     rows = [
       { label: "Nomor", value: <CopyPhone phone={data.phone} /> },
-      {
-        label: "Operator",
-        value: operator ? (
-          <span className={operatorChipClass(operator}>{operator}</span>
-        ) : (
-          <span className="text-muted-foreground">—</span>
-        ),
-      },
+      { label: "Operator", value: operatorValue },
       { label: "Status", value: <StatusValue status={data.number_status} /> },
-      {
-        label: "Kab/Kota",
-        value: city ? (
-          <span className="inline-flex items-center gap-1.5">
-            {city}
-            {mark && (
-              <span aria-hidden="true" title={markLabel ?? undefined}>
-                {mark}
-              </span>
-            )}
-            {markLabel && <span className="sr-only">({markLabel})</span>}
-          </span>
-        ) : (
-          <span className="text-muted-foreground">—</span>
-        ),
-      },
-      ...(province
-        ? [{ label: "Provinsi", value: province } satisfies Row]
-        : []),
+      { label: "Kab/Kota", value: cityValue },
+      ...(province ? [{ label: "Provinsi", value: province } satisfies Row] : []),
       { label: "Negara", value: data.country ?? "Indonesia" },
-      {
-        label: "SIM Card",
-        value: simCard ? (
-          <span className="inline-flex flex-col">
-            <span>{simCard}</span>
-            {simType && <span className="text-xs text-muted-foreground">{simType}</span>}
-          </span>
-        ) : (
-          <span className="text-muted-foreground">—</span>
-        ),
-      },
+      { label: "SIM Card", value: simValue },
     ];
   }
 
