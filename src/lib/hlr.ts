@@ -59,6 +59,23 @@ export function hlrMapMark(data: HlrData): "📍" | "🗺️" | null {
   return null;
 }
 
+/** "Jember, Indonesia" -> "Jember": buang akhiran negara dari hlr/location. */
+export function hlrPlaceName(value: string | null, country: string | null): string | null {
+  if (!value) return null;
+  const parts = value
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (
+    parts.length > 1 &&
+    country &&
+    parts[parts.length - 1].toLowerCase() === country.trim().toLowerCase()
+  ) {
+    parts.pop();
+  }
+  return parts.join(", ") || null;
+}
+
 /** Nomor tidak ditemukan bukan error: success true dengan operator/HLR kosong. */
 export function isHlrNotFound(data: HlrData): boolean {
   return !data.operator && !data.hlr && !data.location;

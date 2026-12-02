@@ -16,6 +16,7 @@ import {
   hasCoordinates,
   hlrErrorMessage,
   hlrMapMark,
+  hlrPlaceName,
   isHlrNotFound,
   validatePhoneNumber,
   type HlrData,
@@ -104,23 +105,30 @@ function ResultTable({
 }
 
 function ResultDetails({ data }: { data: HlrData }) {
+  const city = hlrPlaceName(data.location, data.country) ?? hlrPlaceName(data.hlr, data.country);
+  const hlr = hlrPlaceName(data.hlr, data.country);
+  const province = data.province?.trim() || null;
+
   const rows: { label: string; short?: string; value: React.ReactNode; mono?: boolean }[] = [
     { label: "Nomor", value: data.phone, mono: true },
-    { label: "Operator", value: data.operator ?? "—" },
+    ...(data.operator ? [{ label: "Operator", value: data.operator }] : []),
     ...(data.original_operator
       ? [{ label: "Operator Asli", short: "Asli", value: data.original_operator }]
       : []),
-    { label: "HLR", value: data.hlr ?? "—" },
-    { label: "Lokasi", value: data.location ?? data.hlr ?? "—" },
-    { label: "Provinsi", value: data.province ?? "—" },
-    { label: "Negara", value: data.country ?? "—" },
-    { label: "Jenis Jaringan", short: "Jaringan", value: data.network_type ?? "—" },
-    { label: "SIM Card", short: "SIM", value: data.sim_card ?? "—" },
-    {
-      label: "Ported",
-      value: data.ported === null || data.ported === undefined ? "—" : data.ported ? "Ya" : "Tidak",
-    },
-    { label: "Terakhir Dicek", short: "Dicek", value: formatCheckedAt(data.checked_at) },
+    ...(hlr && hlr !== city ? [{ label: "HLR", value: hlr }] : []),
+    ...(city && city !== province ? [{ label: "Kota/Kabupaten", short: "Kota", value: city }] : []),
+    ...(province ? [{ label: "Provinsi", value: province }] : []),
+    ...(data.country ? [{ label: "Negara", value: data.country }] : []),
+    ...(data.network_type
+      ? [{ label: "Jenis Jaringan", short: "Jaringan", value: data.network_type }]
+      : []),
+    ...(data.sim_card ? [{ label: "SIM Card", short: "SIM", value: data.sim_card }] : []),
+    ...(data.ported !== null && data.ported !== undefined
+      ? [{ label: "Ported", value: data.ported ? "Ya" : "Tidak" }]
+      : []),
+    ...(data.checked_at
+      ? [{ label: "Terakhir Dicek", short: "Dicek", value: formatCheckedAt(data.checked_at) }]
+      : []),
   ];
 
   return (
@@ -161,15 +169,16 @@ function ResultDetails({ data }: { data: HlrData }) {
 
 function SourceBadges({ data }: { data: HlrData }) {
   const mark = hlrMapMark(data);
-  const markLabel = mark === "📍" ? "Live Ceebydith" : mark === "🗺️" ? "Database Neon" : null;
+  const markLabel = mark === "📍" ? "Live" : mark === "🗺️" ? "Database Neon" : null;
 
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2 animate-fade-in">
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-1 text-xs font-medium text-foreground/80">
-        sumber: {data.source ?? "—"}
-      </span>
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-1 text-xs font-medium text-foreground/80">
-        cached: {String(data.cached ?? false)}
+      <span
+        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-1 text-xs font-medium text-foreground/80"
+        title={`cached: ${String(Boolean(data.cached))}`}
+      >
+        cached: <span aria-hidden="true">{data.cached ? "🟢" : "⚪"}</span>
+        <span className="sr-only">{data.cached ? "true" : "false"}</span>
       </span>
       {mark && markLabel && (
         <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-1 text-xs font-medium text-foreground/80">
@@ -213,25 +222,19 @@ function LocationSection({ data }: { data: HlrData }) {
         <p className="text-xs text-muted-foreground">
           Koordinat {data.latitude}, {data.longitude} ·{" "}
           {mark === "📍"
-            ? "Marker live Ceebydith"
+            ? "Marker live"
             : "Marker database Neon (koordinat ibu kota kabupaten/kota)"}
         </p>
       </div>
     );
   }
 
-  const place = [data.location ?? data.hlr, data.province].filter(Boolean).join(", ");
-  if (!place) return null;
-
   return (
     <div className="mt-4 flex items-start gap-3 rounded-2xl border border-border bg-muted/40 p-4 animate-fade-in">
       <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-      <div>
-        <p className="text-sm font-medium text-foreground">{place}</p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Koordinat tidak tersedia untuk hasil ini, jadi marker peta tidak ditampilkan.
-        </p>
-      </div>
+      <p className="text-sm text-muted-foreground">
+        Koordinat tidak tersedia untuk hasil ini, jadi marker peta tidak ditampilkan.
+      </p>
     </div>
   );
 }
@@ -492,7 +495,10 @@ export default function HLRLookup() {
                   <p className="mt-2 text-sm leading-relaxed text-foreground/90">
                     Data HLR berhasil diambil
                     {data.operator ? ` untuk operator ${data.operator}` : ""}
-                    {data.hlr ? `, area HLR ${data.hlr}` : ""}.
+                    {data.hlr
+                      ? `, area HLR ${hlrPlaceName(data.hlr, data.country) ?? data.hlr}`
+                      : ""}
+                    .
                   </p>
 
                   <SourceBadges data={data} />
