@@ -19,61 +19,54 @@ import {
   type HlrData,
 } from "@/lib/hlr";
 
-interface SourceAccent {
-  bar: string;
+interface SourceBadge {
   label: string;
   icon: typeof MapPin;
-  badgeClass: string;
+  className: string;
 }
 
-function sourceAccent(data: HlrData): SourceAccent {
+function sourceBadge(data: HlrData): SourceBadge {
   const source = data.source?.trim().toLowerCase();
   if (source === "ceebydith") {
     return {
-      bar: "#0EA5E9",
       label: "Data live",
       icon: MapPin,
-      badgeClass: "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300",
+      className: "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300",
     };
   }
   if (source === "manual" || source === "prefix") {
     return {
-      bar: "#8B5CF6",
       label: "Database",
       icon: Database,
-      badgeClass: "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300",
+      className: "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300",
     };
   }
   if (source === "none") {
     return {
-      bar: "#94A3B8",
       label: "Tidak ditemukan",
       icon: PhoneOff,
-      badgeClass: "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-500/30 dark:bg-slate-500/10 dark:text-slate-300",
+      className: "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-500/30 dark:bg-slate-500/10 dark:text-slate-300",
     };
   }
   const mark = hlrMapMark(data);
   if (mark === "📍") {
     return {
-      bar: "#0EA5E9",
       label: "Data live",
       icon: MapPin,
-      badgeClass: "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300",
+      className: "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300",
     };
   }
   if (mark === "🗺️") {
     return {
-      bar: "#8B5CF6",
       label: "Database",
       icon: Database,
-      badgeClass: "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300",
+      className: "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300",
     };
   }
   return {
-    bar: "#94A3B8",
     label: "Data HLR",
     icon: CircleSlash,
-    badgeClass: "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-500/30 dark:bg-slate-500/10 dark:text-slate-300",
+    className: "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-500/30 dark:bg-slate-500/10 dark:text-slate-300",
   };
 }
 
@@ -145,6 +138,7 @@ function StatusValue({ status }: { status: boolean | null | undefined }) {
 
 interface Row {
   label: string;
+  short?: string;
   value: React.ReactNode;
 }
 
@@ -157,8 +151,8 @@ export default function HlrResultTable({
   geoProvince?: string | null;
   loading?: boolean;
 }) {
-  const accent = data ? sourceAccent(data) : null;
-  const AccentIcon = accent?.icon ?? CircleSlash;
+  const badge = data ? sourceBadge(data) : null;
+  const BadgeIcon = badge?.icon ?? CircleSlash;
 
   let rows: Row[] = [];
   if (data && !isHlrNotFound(data)) {
@@ -202,33 +196,30 @@ export default function HlrResultTable({
 
     rows = [
       { label: "Nomor", value: <CopyPhone phone={data.phone} /> },
-      { label: "Operator", value: operatorValue },
+      { label: "Operator", short: "Op", value: operatorValue },
       { label: "Status", value: <StatusValue status={data.number_status} /> },
-      { label: "Kab/Kota", value: cityValue },
-      ...(province ? [{ label: "Provinsi", value: province } satisfies Row] : []),
+      { label: "Kab/Kota", short: "Kota", value: cityValue },
+      ...(province ? [{ label: "Provinsi", short: "Prov", value: province } satisfies Row] : []),
       { label: "Negara", value: data.country ?? "Indonesia" },
-      { label: "SIM Card", value: simValue },
+      { label: "SIM Card", short: "SIM", value: simValue },
     ];
   }
 
   const notFound = !loading && (!data || isHlrNotFound(data));
 
   return (
-    <div
-      className="animate-fade-in overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
-      style={accent ? { borderLeft: `4px solid ${accent.bar}` } : undefined}
-    >
-      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-5">
+    <div className="animate-fade-in overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+      <div className="flex items-center justify-between gap-3 border-b border-border bg-muted px-4 py-2.5 sm:px-5">
         <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-          <Phone className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+          <Phone className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           Informasi Nomor
         </h3>
-        {accent && (
+        {badge && (
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${accent.badgeClass}`}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${badge.className}`}
           >
-            <AccentIcon className="h-3.5 w-3.5" aria-hidden="true" />
-            {accent.label}
+            <BadgeIcon className="h-3.5 w-3.5" aria-hidden="true" />
+            {badge.label}
           </span>
         )}
       </div>
@@ -248,19 +239,30 @@ export default function HlrResultTable({
           <p className="text-sm text-foreground">Nomor tidak ditemukan di sumber.</p>
         </div>
       ) : (
-        <dl className="divide-y divide-border">
-          {rows.map((row) => (
-            <div
-              key={row.label}
-              className="flex flex-col gap-0.5 px-4 py-3 sm:grid sm:grid-cols-[10rem_1fr] sm:items-start sm:gap-4 sm:px-5"
-            >
-              <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground sm:pt-0.5 sm:text-sm sm:normal-case sm:tracking-normal">
-                {row.label}
-              </dt>
-              <dd className="min-w-0 text-sm text-foreground">{row.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <table className="w-full border-collapse bg-card text-left text-sm">
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.label} className="border-b border-border last:border-b-0">
+                <th
+                  scope="row"
+                  className="w-[38%] border-r border-border px-4 py-2.5 align-top font-medium text-muted-foreground sm:w-[34%] sm:py-3"
+                >
+                  {row.short ? (
+                    <>
+                      <span className="sm:hidden">{row.short}</span>
+                      <span className="hidden sm:inline">{row.label}</span>
+                    </>
+                  ) : (
+                    row.label
+                  )}
+                </th>
+                <td className="wrap-break-word px-4 py-2.5 text-foreground sm:py-3">
+                  {row.value}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
     </div>
   );
