@@ -59,6 +59,36 @@ export function hlrMapMark(data: HlrData): "📍" | "🗺️" | null {
   return null;
 }
 
+/**
+ * Normalisasi nama operator ke brand singkat yang konsisten.
+ * Sumber data mengirim format berbeda-beda, mis. "TELKOMSEL" vs
+ * "Telkomunikasi Seluler (Telkomsel) - KartuHALO/Simpati/KartuAS".
+ */
+const OPERATOR_ALIASES: [RegExp, string][] = [
+  [/telkomsel|simpati|\bhalo\b|kartu\s*as/i, "Telkomsel"],
+  [/indosat|ooredoo|\bim3\b/i, "Indosat"],
+  [/smartfren/i, "Smartfren"],
+  [/\btri\b|hutchison|\b3\s*indonesia/i, "Tri"],
+  [/axis/i, "Axis"],
+  [/by\.?u/i, "by.U"],
+  [/\bxl\b|axiata/i, "XL"],
+];
+
+export function normalizeOperatorName(value: string | null): string | null {
+  if (!value) return null;
+  const trimmed = value.trim().replace(/\s+/g, " ");
+  if (!trimmed) return null;
+  for (const [pattern, name] of OPERATOR_ALIASES) {
+    if (pattern.test(trimmed)) return name;
+  }
+  return trimmed;
+}
+
+/** Operator tampilan: nama ternormalisasi, fallback ke nilai mentah. */
+export function hlrOperatorName(data: HlrData): string | null {
+  return normalizeOperatorName(data.operator);
+}
+
 /** "Jember, Indonesia" -> "Jember": buang akhiran negara dari hlr/location. */
 export function hlrPlaceName(value: string | null, country: string | null): string | null {
   if (!value) return null;

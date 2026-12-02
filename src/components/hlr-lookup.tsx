@@ -16,8 +16,10 @@ import {
   hasCoordinates,
   hlrErrorMessage,
   hlrMapMark,
+  hlrOperatorName,
   hlrPlaceName,
   isHlrNotFound,
+  normalizeOperatorName,
   validatePhoneNumber,
   type HlrData,
   type HlrResponse,
@@ -28,17 +30,6 @@ type Phase = "idle" | "loading" | "done";
 const EXAMPLE_PHONE = "081234567890";
 const COOLDOWN_SECONDS = 3;
 const RATE_LIMIT_FALLBACK_SECONDS = 30;
-
-function formatCheckedAt(value: string | null): string {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return new Intl.DateTimeFormat("id-ID", {
-    dateStyle: "medium",
-    timeStyle: "short",
-    timeZone: "Asia/Jakarta",
-  }).format(date);
-}
 
 function AssistantAvatar({ pulsing }: { pulsing?: boolean }) {
   return (
@@ -111,8 +102,8 @@ function ResultDetails({ data }: { data: HlrData }) {
 
   const rows: { label: string; short?: string; value: React.ReactNode; mono?: boolean }[] = [
     { label: "Nomor", value: data.phone, mono: true },
-    { label: "Operator", value: data.operator ?? "—" },
-    { label: "Operator Asli", short: "Asli", value: data.original_operator ?? "—" },
+    { label: "Operator", value: hlrOperatorName(data) ?? "—" },
+    { label: "Operator Asli", short: "Asli", value: normalizeOperatorName(data.original_operator) ?? "—" },
     { label: "HLR", value: hlr ?? "—" },
     { label: "Kota/Kabupaten", short: "Kota", value: city ?? "—" },
     { label: "Provinsi", value: province ?? "—" },
@@ -123,7 +114,6 @@ function ResultDetails({ data }: { data: HlrData }) {
       label: "Ported",
       value: data.ported === null || data.ported === undefined ? "—" : data.ported ? "Ya" : "Tidak",
     },
-    { label: "Terakhir Dicek", short: "Dicek", value: formatCheckedAt(data.checked_at) },
   ];
 
   return (
@@ -162,12 +152,25 @@ function ResultDetails({ data }: { data: HlrData }) {
   );
 }
 
+function analysisSentence(data: HlrData): string {
+  const operator = hlrOperatorName(data);
+  const area = hlrPlaceName(data.location, data.country) ?? hlrPlaceName(data.hlr, data.country);
+  const province = data.province?.trim() || null;
+  let sentence = operator
+    ? `Berdasarkan analisis data HLR, nomor ini terdaftar pada operator ${operator}`
+    : "Berdasarkan analisis data HLR, operator nomor ini tidak dapat diidentifikasi";
+  if (area) sentence += ` dengan perkiraan area ${area}`;
+  if (province && province.toLowerCase() !== area?.toLowerCase()) sentence += `, ${province}`;
+  return `${sentence}.`;
+}
+
 function tooltipLines(data: HlrData): string[] {
+  const operator = hlrOperatorName(data) ?? "—";
   if (hlrMapMark(data) === "📍") {
-    return [`Operator: ${data.operator ?? "—"}`, `HLR: ${data.hlr ?? data.location ?? "—"}`];
+    return [`Operator: ${operator}`, `HLR: ${data.hlr ?? data.location ?? "—"}`];
   }
   return [
-    `Operator: ${data.operator ?? "—"}`,
+    `Operator: ${operator}`,
     `Lokasi: ${data.location ?? data.hlr ?? "—"}`,
     `Provinsi: ${data.province ?? "—"}`,
     `SIM card: ${data.sim_card ?? "—"}`,
@@ -192,10 +195,8 @@ function LocationSection({ data }: { data: HlrData }) {
           lines={tooltipLines(data)}
         />
         <p className="text-xs text-muted-foreground">
-          Koordinat {data.latitude}, {data.longitude} ·{" "}
-          {mark === "📍"
-            ? "Marker live"
-            : "Marker database Neon (koordinat ibu kota kabupaten/kota)"}
+          Koordinat {data.latitude}, {data.longitude} · Perkiraan lokasi area HLR, bukan
+          posisi GPS real-time.
         </p>
       </div>
     );
@@ -432,7 +433,7 @@ export default function HLRLookup() {
             <AssistantAvatar pulsing={isLoading} />
             <div className="min-w-0 flex-1 pt-1">
               <p className="text-sm font-medium text-foreground">
-                {isLoading ? "Menghubungi sumber HLR..." : "Hasil pengecekan"}
+                {isLoading ? "Menghubungi sumber HLR..." : "Hasil analisis"}
               </p>
 
               {isLoading && (
@@ -465,12 +466,7 @@ export default function HLRLookup() {
               {phase === "done" && !lookupError && data && !notFound && (
                 <>
                   <p className="mt-2 text-sm leading-relaxed text-foreground/90">
-                    Data HLR berhasil diambil
-                    {data.operator ? ` untuk operator ${data.operator}` : ""}
-                    {data.hlr
-                      ? `, area HLR ${hlrPlaceName(data.hlr, data.country) ?? data.hlr}`
-                      : ""}
-                    .
+                    {analysisSentence(data)}
                   </p>
 
                   <ResultDetails data={data} />
