@@ -1,90 +1,111 @@
 import {
   BadgeDollarSign,
-  Route,
   ShieldCheck,
-  Truck,
   Undo2,
   UserRoundCheck,
   Globe,
-  Smartphone,
   Database,
   Lock,
   HelpCircle,
   Activity,
+  MapPin,
+  ListChecks,
+  MousePointerClick,
+  Signal,
+  Users,
+  Code,
 } from "lucide-react";
 
 export const faq = [
   {
-    icon: Route,
-    question: "Apa itu cek lokasi nomor berdasarkan HLR?",
+    icon: MapPin,
+    question: "Layanan Cek Posisi Nomor HP",
     answer:
-      "Cek lokasi nomor berdasarkan HLR adalah layanan untuk mengetahui wilayah registrasi kartu SIM berdasarkan data Home Location Register (HLR) operator. Informasi yang ditampilkan berupa area atau provinsi asal nomor, bukan lokasi GPS atau posisi real-time pengguna. Layanan ini umum digunakan dalam proses validasi nomor di Indonesia.",
+      "AlatLacak.com adalah layanan cek posisi nomor HP berbasis data HLR (Home Location Register) untuk nomor Indonesia. Masukkan nomor, dan sistem menampilkan operator serta perkiraan wilayah registrasi kartu SIM dalam hitungan detik, langsung dari browser tanpa instal aplikasi.",
+  },
+  {
+    icon: ListChecks,
+    question: "Fungsi Utama",
+    answer:
+      "Layanan ini membaca data administratif HLR operator untuk mengetahui wilayah atau provinsi tempat nomor pertama kali terdaftar. Informasi ini umum dipakai untuk validasi nomor, verifikasi pelanggan, dan memastikan asal sebuah nomor sebelum dihubungi.",
+  },
+  {
+    icon: MousePointerClick,
+    question: "Cara Menggunakan",
+    answer:
+      "Buka situs, masukkan nomor yang ingin dicek, lalu klik cek. Sistem otomatis menormalkan format nomor dan menampilkan operator serta wilayah registrasi dalam hitungan detik, lengkap dengan peta ilustrasi.",
   },
   {
     icon: ShieldCheck,
-    question: "Seberapa akurat hasil cek lokasi nomor HLR Indonesia?",
+    question: "Tingkat Keandalan Hasil",
     answer:
-      "Akurasi cek lokasi nomor HLR Indonesia bergantung pada data registrasi operator seluler. Hasil biasanya menunjukkan wilayah awal atau area jaringan terakhir yang tercatat di HLR. Data ini cukup akurat untuk verifikasi wilayah, namun tidak mencerminkan posisi pengguna saat ini.",
-  },
-  {
-    icon: UserRoundCheck,
-    question: "Apakah layanan ini bisa digunakan untuk cek nomor HP aktif?",
-    answer:
-      "Ya, layanan ini dapat membantu cek nomor HP aktif dengan melihat apakah nomor terdaftar di sistem HLR operator. Jika nomor terdeteksi, besar kemungkinan kartu masih aktif atau pernah aktif dalam jaringan. Namun, status pulsa atau masa aktif detail tidak ditampilkan.",
-  },
-  {
-    icon: Smartphone,
-    question: "Apakah layanan ini bisa melacak lokasi real-time seseorang?",
-    answer:
-      "Tidak. Layanan cek lokasi nomor berdasarkan HLR tidak menyediakan pelacakan GPS, real-time tracking, atau pemantauan pergerakan pengguna. Sistem hanya membaca data jaringan HLR yang bersifat administratif dan non-invasif.",
-  },
-  {
-    icon: Database,
-    question: "Data apa saja yang ditampilkan dari hasil HLR lookup?",
-    answer:
-      "Hasil HLR lookup umumnya menampilkan informasi seperti operator seluler, negara, status jaringan, dan perkiraan wilayah registrasi. Tidak ada data pribadi seperti nama pemilik, alamat detail, atau koordinat lokasi yang ditampilkan (secara akurat), kami hanya menampilkan koordinat secara acak.",
-  },
-  {
-    icon: Lock,
-    question: "Apakah cek lokasi nomor ini aman dan legal di Indonesia?",
-    answer:
-      "Layanan ini aman digunakan karena hanya mengakses data teknis jaringan yang bersifat umum dan tidak melanggar privasi. Tidak ada pengambilan data sensitif atau identitas personal. Penggunaan difokuskan untuk validasi nomor dan kebutuhan administratif.",
-  },
-  {
-    icon: Globe,
-    question: "Apakah layanan ini hanya untuk nomor Indonesia?",
-    answer:
-      "Ya. Saat ini layanan cek lokasi nomor HLR hanya mendukung nomor Indonesia (+62). Sistem disesuaikan dengan struktur operator lokal agar hasil cek nomor HP aktif dan wilayah lebih relevan dan akurat.",
-  },
-  {
-    icon: BadgeDollarSign,
-    question: "Apakah layanan cek lokasi nomor ini berbayar?",
-    answer:
-      "Layanan cek lokasi nomor HLR dapat diakses gratis untuk penggunaan umum. Untuk kebutuhan profesional atau penggunaan berulang dalam skala lebih besar, tersedia layanan lanjutan dengan skema harga IDR yang disesuaikan dengan kebutuhan pengguna di Indonesia.",
-  },
-  {
-    icon: Truck,
-    question: "Siapa saja yang cocok menggunakan layanan ini?",
-    answer:
-      "Layanan ini cocok untuk pelaku bisnis online, admin marketplace, customer support, hingga individu yang ingin memverifikasi nomor sebelum dihubungi. Cek lokasi nomor berdasarkan HLR sering digunakan untuk validasi data dan pencegahan kesalahan kontak.",
+      "Hasil bergantung pada data registrasi operator. Untuk memeriksa wilayah awal dan operator, hasilnya cukup berguna. Namun hasil tidak mencerminkan posisi pengguna saat ini, dan titik di peta hanyalah ilustrasi wilayah dengan koordinat acak.",
   },
   {
     icon: Activity,
-    question: "Apakah hasil HLR bisa berubah dari waktu ke waktu?",
+    question: "Cek Nomor Aktif",
     answer:
-      "Ya. Data HLR dapat berubah jika nomor dipindahkan, di-porting ke operator lain, atau mengalami pembaruan jaringan. Karena itu, hasil cek lokasi nomor bersifat informatif pada saat pengecekan dilakukan.",
+      "Layanan membantu memeriksa apakah nomor terdaftar di sistem HLR operator. Jika terdeteksi, kemungkinan besar kartu masih aktif atau pernah aktif. Sisa pulsa dan masa aktif detail tidak ditampilkan.",
+  },
+  {
+    icon: Lock,
+    question: "Bukan Pelacak Real-Time",
+    answer:
+      "AlatLacak tidak menyediakan pelacakan GPS, pemantauan pergerakan, maupun lokasi real-time seseorang. Untuk perangkat milik sendiri, gunakan Find My Device (Android) atau Find My (iPhone). Untuk kendaraan atau aset, gunakan GPS tracker dengan izin pemilik.",
+  },
+  {
+    icon: Database,
+    question: "Data yang Ditampilkan",
+    answer:
+      "Hasil umumnya mencakup operator seluler, negara, status jaringan, dan perkiraan wilayah registrasi. Nama pemilik, alamat, dan koordinat akurat tidak ditampilkan.",
+  },
+  {
+    icon: Signal,
+    question: "Operator yang Didukung",
+    answer:
+      "Sistem mengenali prefix Telkomsel (Halo, Simpati, Kartu AS), Indosat (IM3, Mentari), XL Axiata (XL, Axis), Three, dan Smartfren, termasuk sejumlah merek lama.",
+  },
+  {
+    icon: UserRoundCheck,
+    question: "Penggunaan yang Bertanggung Jawab",
+    answer:
+      "Layanan hanya memakai data teknis jaringan, bukan identitas pribadi. Gunakan untuk memverifikasi dan berhati-hati, bukan untuk mengintai orang lain, karena penyalahgunaan data dapat berurusan dengan hukum.",
+  },
+  {
+    icon: Globe,
+    question: "Cakupan Nomor",
+    answer:
+      "Saat ini hanya nomor Indonesia (+62) yang didukung, dengan format 08xx, 62xx, atau +62xx. Sistem disesuaikan dengan struktur operator lokal agar hasil lebih relevan.",
+  },
+  {
+    icon: BadgeDollarSign,
+    question: "Gratis dan Berbayar",
+    answer:
+      "Penggunaan umum dapat diakses gratis. Untuk kebutuhan profesional atau pengecekan berulang dalam jumlah besar, tersedia layanan lanjutan dengan harga dalam rupiah.",
+  },
+  {
+    icon: Users,
+    question: "Cocok untuk Siapa",
+    answer:
+      "Pelaku toko online, admin marketplace, tim customer support, dan individu yang ingin memverifikasi nomor sebelum menghubungi.",
   },
   {
     icon: Undo2,
-    question: "Mengapa nomor tidak terdeteksi saat dicek?",
+    question: "Hasil Bisa Berubah",
     answer:
-      "Nomor bisa tidak terdeteksi karena format salah, nomor sudah tidak aktif, atau prefix belum didukung sistem. Pastikan format benar seperti 08xxxxxxxxx, 62xxxxxxxxx, atau +62xxxxxxxxx sebelum melakukan pengecekan ulang.",
+      "Data HLR dapat berubah bila nomor dipindahkan ke operator lain (porting) atau jaringan diperbarui, sehingga hasil bersifat informatif pada saat pengecekan.",
   },
   {
     icon: HelpCircle,
-    question: "Apakah alatlacak.com menyediakan API publik?",
+    question: "Jika Nomor Tidak Terdeteksi",
     answer:
-      "Saat ini alatlacak.com belum menyediakan API untuk penggunaan publik. Semua layanan cek lokasi nomor HLR difokuskan melalui antarmuka web demi keamanan, stabilitas, dan kepatuhan penggunaan di Indonesia.",
+      "Penyebab umum: format salah, nomor sudah tidak aktif, atau prefix belum didukung. Pastikan format 08xx, 62xx, atau +62xx sebelum mencoba lagi.",
+  },
+  {
+    icon: Code,
+    question: "API",
+    answer:
+      "Saat ini AlatLacak.com belum menyediakan API publik. Layanan hanya lewat antarmuka web demi keamanan dan stabilitas.",
   },
 ];
 
