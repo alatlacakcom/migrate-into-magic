@@ -1,17 +1,53 @@
 "use client";
 
+import { useMemo } from "react";
 import { Lock, Users } from "lucide-react";
 import { hlrContactTags, type HlrData } from "@/lib/hlr";
 
+// Alias bergaya nama kontak Indonesia — bukan nama orang asli,
+// jadi aman sekalipun ke-inspect (nilainya memang blur).
+const CONTACT_NAME = [
+  "Bambang", "Budi", "Siti", "Ahmad", "Dewi", "Joko", "Sari", "Agus",
+  "Maya", "Doni", "Rina", "Eko", "Fajar", "Nisa", "Hendra", "Ratna",
+  "Pak RT", "Bu RT", "Mas", "Kak", "Bang", "Om", "Teh", "Cah",
+];
+const CONTACT_ROLE = [
+  "Galon", "Tukang Galon", "Warteg", "Ojol", "Kost", "RT", "Kuli",
+  "Bangunan", "Angkut", "Laundry", "Kopi", "Gorengan", "Soto", "Bakso",
+  "Tukang Listrik", "Tukang Kunci", "Kurir", "Penjual", "Konter",
+  "Toko", "Travel", "Bengkel", "Pulsa", "Token", "Es Buah",
+];
+
+/** PRNG deterministik per nomor+index agar nama stabil antar render. */
+function seededRandom(seed: number): () => number {
+  let state = seed || 1;
+  return () => {
+    state = (state * 1664525 + 1013904223) % 4294967296;
+    return state / 4294967296;
+  };
+}
+
+function randomName(rand: () => number): string {
+  const pick = <T,>(list: T[]) => list[Math.floor(rand() * list.length)];
+  const parts = [pick(CONTACT_NAME)];
+  const roleCount = 1 + Math.floor(rand() * 2); // 1-2 peran
+  for (let i = 0; i < roleCount; i++) parts.push(pick(CONTACT_ROLE));
+  return parts.join(" ");
+}
+
 /**
  * Tag placeholder: jumlah sel diturunkan dari 2 digit terakhir nomor,
- * murni untuk variasi visual — nilainya tetap disamarkan (blur).
+ * nama acak (jumlah kata & karakter bervariasi) — tetap disamarkan (blur).
  */
 function placeholderTags(phone: string): string[] {
   const digits = phone.replace(/\D/g, "");
   const seed = Number(digits.slice(-2)) || 0;
   const count = (seed % 8) + 2;
-  return Array.from({ length: count }, (_, i) => `Kontak ${String(i + 1).padStart(2, "0")}`);
+  const baseSeed = Number(digits.slice(-6)) || 1;
+  return Array.from({ length: count }, (_, i) => {
+    const rand = seededRandom(baseSeed * 31 + i * 101);
+    return randomName(rand);
+  });
 }
 
 function BlurredValue({ value }: { value: string }) {
@@ -29,8 +65,10 @@ function BlurredValue({ value }: { value: string }) {
 }
 
 export default function HlrContactTable({ data }: { data: HlrData }) {
-  const realTags = hlrContactTags(data);
-  const tags = realTags.length ? realTags : placeholderTags(data.phone);
+  const tags = useMemo(() => {
+    const realTags = hlrContactTags(data);
+    return realTags.length ? realTags : placeholderTags(data.phone);
+  }, [data]);
   if (!tags.length) return null;
 
   return (
@@ -45,8 +83,8 @@ export default function HlrContactTable({ data }: { data: HlrData }) {
         <table className="w-full border-collapse bg-card text-left text-sm">
           <thead className="sr-only">
             <tr>
-              <th scope="col">Tag</th>
-              <th scope="col">Nama Tag</th>
+              <th scope="col">#</th>
+              <th scope="col">Nama</th>
             </tr>
           </thead>
           <tbody>
@@ -56,7 +94,7 @@ export default function HlrContactTable({ data }: { data: HlrData }) {
                   scope="row"
                   className="w-[38%] border-r border-border px-4 py-2.5 align-top font-medium text-muted-foreground sm:w-[34%] sm:py-3"
                 >
-                  Tag {index + 1}
+                  #{index + 1}
                 </th>
                 <td className="wrap-break-word px-4 py-2.5 text-foreground sm:py-3">
                   <BlurredValue value={tag} />

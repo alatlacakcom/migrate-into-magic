@@ -447,8 +447,8 @@ export default function HLRLookup() {
                   </p>
 
                   <HlrResultTable data={data} geoProvince={geo?.province} />
-                  <HlrContactTable data={data} />
                   <LocationSection data={data} geo={geo} />
+                  <HlrContactTable data={data} />
                 </>
               )}
 
