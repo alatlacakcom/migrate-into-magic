@@ -4,28 +4,21 @@ import { useMemo } from "react";
 import { Lock, Users } from "lucide-react";
 import { hlrContactTags, type HlrData } from "@/lib/hlr";
 
-// Bahan generate alias — bukan nama orang asli.
-const CONTACT_HONORIFIC = [
-  "Bang", "Pak", "Mas", "Kak", "Om", "Teh", "Cah", "Bu", "Dek",
-];
-const CONTACT_NAME = [
-  "Bambang", "Budi", "Siti", "Ahmad", "Dewi", "Joko", "Sari", "Agus",
-  "Maya", "Doni", "Rina", "Eko", "Fajar", "Nisa", "Hendra", "Ratna",
-  "Yoga", "Wati", "Rudi", "Dian", "Lina", "Bhendol", "Gentong",
-  "Cemplung", "Brengsek", "Coleng", "Pleng", "Njir", "Gelo", "Bloon",
-];
-const CONTACT_ROLE = [
-  "Ban", "Tambal", "Bengkel", "Galon", "Warteg", "Ojol", "Kost", "RT",
-  "Kuli", "Laundry", "Kopi", "Gorengan", "Soto", "Bakso", "Listrik",
-  "Kunci", "Kurir", "Penjual", "Konter", "Toko", "Travel", "Pulsa",
-  "Token", "Buah", "Angkut", "Bangunan", "Sate", "Es", "Tukang",
+// Nama placeholder lorem ipsum — diacak susunannya per nomor.
+const LOREM_NAMES = [
+  "Lorem Ipsum",
+  "Doolor Sitamet",
+  "Consectetur Adipiscing",
+  "Elit Seddo",
+  "Eiusmod Tempor",
+  "Incididunt Labore",
+  "Magna Aliqua",
+  "Veniam Quisnostrud",
+  "Ullamco Laboris",
+  "Nisiut Aliquip",
 ];
 
-// Pola jumlah kata per baris: 5 hitungan berbeda (2-6 kata),
-// pengulangan selalu tidak berdekatan.
-const WORD_COUNTS = [3, 5, 2, 6, 4, 3, 5, 2, 4, 6, 3, 5];
-
-/** PRNG deterministik per nomor+index agar nama stabil antar render. */
+/** PRNG deterministik per nomor agar urutan & nama stabil antar render. */
 function seededRandom(seed: number): () => number {
   let state = seed || 1;
   return () => {
@@ -34,37 +27,32 @@ function seededRandom(seed: number): () => number {
   };
 }
 
-function randomName(rand: () => number, wordCount: number): string {
-  const pick = <T,>(list: T[]) => list[Math.floor(rand() * list.length)];
-  const words: string[] = [];
-  if (rand() < 0.5) words.push(pick(CONTACT_HONORIFIC)); // opsional: Bang/Pak/Mas/dst
-  words.push(pick(CONTACT_NAME));
-  while (words.length < wordCount) words.push(pick(CONTACT_ROLE));
-  words.length = wordCount;
-  // Acak semua huruf (panjang & spasi tetap) agar inspect element
-  // tidak menemukan nama yang bisa dibaca.
-  return words
-    .map((word) =>
-      [...word]
-        .map((ch) => (ch === " " ? " " : String.fromCharCode(97 + Math.floor(rand() * 26))))
-        .join(""),
+/** Acak huruf (panjang & spasi tetap) agar inspect element tidak menemukan teks. */
+function scramble(text: string, rand: () => number): string {
+  return [...text]
+    .map((ch) =>
+      ch === " " ? " " : String.fromCharCode(97 + Math.floor(rand() * 26)),
     )
-    .join(" ");
+    .join("");
 }
 
 /**
- * Tag placeholder: jumlah sel diturunkan dari 2 digit terakhir nomor,
- * jumlah kata mengikuti WORD_COUNTS, huruf diacak — tetap disamarkan (blur).
+ * Tag placeholder: jumlah sel dari 2 digit terakhir nomor,
+ * 10 nama lorem ipsum di-shuffle deterministik per nomor.
  */
 function placeholderTags(phone: string): string[] {
   const digits = phone.replace(/\D/g, "");
   const seed = Number(digits.slice(-2)) || 0;
   const count = (seed % 8) + 2;
-  const baseSeed = Number(digits.slice(-6)) || 1;
-  return Array.from({ length: count }, (_, i) => {
-    const rand = seededRandom(baseSeed * 31 + i * 101);
-    return randomName(rand, WORD_COUNTS[i % WORD_COUNTS.length]);
-  });
+  const rand = seededRandom(Number(digits.slice(-6)) || 1);
+
+  const shuffled = [...LOREM_NAMES];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  return shuffled.slice(0, count).map((name) => scramble(name, rand));
 }
 
 function BlurredValue({ value }: { value: string }) {
