@@ -119,10 +119,10 @@ const ServiceInfo = () => {
     >
       <div className="max-w-(--breakpoint-lg)">
         <h2 className="text-3xl xs:text-4xl md:text-5xl leading-[1.15]! font-bold tracking-tight text-center">
-          Layanan Cek Posisi Nomor HP
+          Cek Posisi Nomor HP
         </h2>
         <p className="mt-3 xs:text-lg text-center text-muted-foreground">
-          Penjelasan layanan cek posisi nomor HP berbasis data HLR.
+          Penjelasan Tool cek posisi nomor HP berbasis data HLR.
         </p>
 
         <div className="mt-12 grid md:grid-cols-2 bg-background rounded-xl overflow-hidden outline outline-[1px] outline-border outline-offset-[-1px]">
