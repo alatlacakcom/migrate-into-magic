@@ -12,12 +12,14 @@ interface NavbarProps {
 
 const Navbar = ({ variant = "fixed" }: NavbarProps) => {
   const [isVisible, setIsVisible] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
   const positionClass = variant === "fixed" ? "fixed" : "absolute";
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
+      setScrolled(currentScrollY > 40);
 
       if (currentScrollY < 100) {
         // Show navbar at the top
@@ -41,7 +43,9 @@ const Navbar = ({ variant = "fixed" }: NavbarProps) => {
     <nav
       inert={!isVisible}
       aria-label="Navigasi utama"
-      className={`${positionClass} z-50 top-6 inset-x-4 h-14 xs:h-16 bg-background/50 backdrop-blur-xs border-[2px] border-gray-200 dark:border-blue-500/60 dark:shadow-blue-500/20 dark:shadow-lg max-w-(--breakpoint-lg) mx-auto rounded-full transition-all duration-300 ${
+      className={`${positionClass} z-50 top-6 inset-x-4 h-14 xs:h-16 bg-background/50 backdrop-blur-xs border-[2px] border-gray-200 dark:border-blue-500/60 dark:shadow-blue-500/20 dark:shadow-lg ${
+        scrolled ? "max-w-(--breakpoint-lg)" : "max-w-(--breakpoint-xl)"
+      } mx-auto rounded-full transition-all duration-300 ${
         isVisible ? "translate-y-0 opacity-100" : "-translate-y-20 opacity-0 pointer-events-none"
       }`}
     >
