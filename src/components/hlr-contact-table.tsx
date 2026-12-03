@@ -4,19 +4,26 @@ import { useMemo } from "react";
 import { Lock, Users } from "lucide-react";
 import { hlrContactTags, type HlrData } from "@/lib/hlr";
 
-// Alias bergaya nama kontak Indonesia — bukan nama orang asli,
-// jadi aman sekalipun ke-inspect (nilainya memang blur).
+// Bahan generate alias — bukan nama orang asli.
+const CONTACT_HONORIFIC = [
+  "Bang", "Pak", "Mas", "Kak", "Om", "Teh", "Cah", "Bu", "Dek",
+];
 const CONTACT_NAME = [
   "Bambang", "Budi", "Siti", "Ahmad", "Dewi", "Joko", "Sari", "Agus",
   "Maya", "Doni", "Rina", "Eko", "Fajar", "Nisa", "Hendra", "Ratna",
-  "Pak RT", "Bu RT", "Mas", "Kak", "Bang", "Om", "Teh", "Cah",
+  "Yoga", "Wati", "Rudi", "Dian", "Lina", "Bhendol", "Gentong",
+  "Cemplung", "Brengsek", "Coleng", "Pleng", "Njir", "Gelo", "Bloon",
 ];
 const CONTACT_ROLE = [
-  "Galon", "Tukang Galon", "Warteg", "Ojol", "Kost", "RT", "Kuli",
-  "Bangunan", "Angkut", "Laundry", "Kopi", "Gorengan", "Soto", "Bakso",
-  "Tukang Listrik", "Tukang Kunci", "Kurir", "Penjual", "Konter",
-  "Toko", "Travel", "Bengkel", "Pulsa", "Token", "Es Buah",
+  "Ban", "Tambal", "Bengkel", "Galon", "Warteg", "Ojol", "Kost", "RT",
+  "Kuli", "Laundry", "Kopi", "Gorengan", "Soto", "Bakso", "Listrik",
+  "Kunci", "Kurir", "Penjual", "Konter", "Toko", "Travel", "Pulsa",
+  "Token", "Buah", "Angkut", "Bangunan", "Sate", "Es", "Tukang",
 ];
+
+// Pola jumlah kata per baris: 5 hitungan berbeda (2-6 kata),
+// pengulangan selalu tidak berdekatan.
+const WORD_COUNTS = [3, 5, 2, 6, 4, 3, 5, 2, 4, 6, 3, 5];
 
 /** PRNG deterministik per nomor+index agar nama stabil antar render. */
 function seededRandom(seed: number): () => number {
@@ -27,17 +34,27 @@ function seededRandom(seed: number): () => number {
   };
 }
 
-function randomName(rand: () => number): string {
+function randomName(rand: () => number, wordCount: number): string {
   const pick = <T,>(list: T[]) => list[Math.floor(rand() * list.length)];
-  const parts = [pick(CONTACT_NAME)];
-  const roleCount = 1 + Math.floor(rand() * 2); // 1-2 peran
-  for (let i = 0; i < roleCount; i++) parts.push(pick(CONTACT_ROLE));
-  return parts.join(" ");
+  const words: string[] = [];
+  if (rand() < 0.5) words.push(pick(CONTACT_HONORIFIC)); // opsional: Bang/Pak/Mas/dst
+  words.push(pick(CONTACT_NAME));
+  while (words.length < wordCount) words.push(pick(CONTACT_ROLE));
+  words.length = wordCount;
+  // Acak semua huruf (panjang & spasi tetap) agar inspect element
+  // tidak menemukan nama yang bisa dibaca.
+  return words
+    .map((word) =>
+      [...word]
+        .map((ch) => (ch === " " ? " " : String.fromCharCode(97 + Math.floor(rand() * 26))))
+        .join(""),
+    )
+    .join(" ");
 }
 
 /**
  * Tag placeholder: jumlah sel diturunkan dari 2 digit terakhir nomor,
- * nama acak (jumlah kata & karakter bervariasi) — tetap disamarkan (blur).
+ * jumlah kata mengikuti WORD_COUNTS, huruf diacak — tetap disamarkan (blur).
  */
 function placeholderTags(phone: string): string[] {
   const digits = phone.replace(/\D/g, "");
@@ -46,7 +63,7 @@ function placeholderTags(phone: string): string[] {
   const baseSeed = Number(digits.slice(-6)) || 1;
   return Array.from({ length: count }, (_, i) => {
     const rand = seededRandom(baseSeed * 31 + i * 101);
-    return randomName(rand);
+    return randomName(rand, WORD_COUNTS[i % WORD_COUNTS.length]);
   });
 }
 
