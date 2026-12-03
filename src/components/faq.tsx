@@ -1,111 +1,84 @@
 import {
-  BadgeDollarSign,
-  ShieldCheck,
-  Undo2,
-  UserRoundCheck,
-  Globe,
-  Database,
-  Lock,
-  HelpCircle,
-  Activity,
-  MapPin,
-  ListChecks,
   MousePointerClick,
-  Signal,
-  Users,
-  Code,
+  Ban,
+  Route,
+  MapPin,
+  MessageCircle,
+  Smartphone,
+  Hash,
+  Search,
+  ShieldAlert,
+  PhoneOff,
+  Landmark,
+  ChevronDown,
 } from "lucide-react";
 
 export const faq = [
   {
-    icon: MapPin,
-    question: "Layanan Cek Posisi Nomor HP",
-    answer:
-      "AlatLacak.com adalah layanan cek posisi nomor HP berbasis data HLR (Home Location Register) untuk nomor Indonesia. Masukkan nomor, dan sistem menampilkan operator serta perkiraan wilayah registrasi kartu SIM dalam hitungan detik, langsung dari browser tanpa instal aplikasi.",
-  },
-  {
-    icon: ListChecks,
-    question: "Fungsi Utama",
-    answer:
-      "Layanan ini membaca data administratif HLR operator untuk mengetahui wilayah atau provinsi tempat nomor pertama kali terdaftar. Informasi ini umum dipakai untuk validasi nomor, verifikasi pelanggan, dan memastikan asal sebuah nomor sebelum dihubungi.",
-  },
-  {
     icon: MousePointerClick,
-    question: "Cara Menggunakan",
+    question: "Bagaimana cara lacak nomor HP di AlatLacak.com?",
     answer:
-      "Buka situs, masukkan nomor yang ingin dicek, lalu klik cek. Sistem otomatis menormalkan format nomor dan menampilkan operator serta wilayah registrasi dalam hitungan detik, lengkap dengan peta ilustrasi.",
+      "Buka halaman cek, masukkan nomor (08xx, 62xx, atau +62xx), lalu klik cek. Hasil berupa operator dan perkiraan wilayah registrasi nomor, bukan lokasi pemilik saat ini.",
   },
   {
-    icon: ShieldCheck,
-    question: "Tingkat Keandalan Hasil",
+    icon: Ban,
+    question: "Apakah melacak nomor bisa tahu posisi pemiliknya sekarang?",
     answer:
-      "Hasil bergantung pada data registrasi operator. Untuk memeriksa wilayah awal dan operator, hasilnya cukup berguna. Namun hasil tidak mencerminkan posisi pengguna saat ini, dan titik di peta hanyalah ilustrasi wilayah dengan koordinat acak.",
+      "Tidak. Melacak nomor lewat HLR hanya menunjukkan wilayah registrasi. Posisi real-time hanya bisa diketahui lewat aplikasi atau GPS yang dipasang dengan izin pemilik perangkat.",
   },
   {
-    icon: Activity,
-    question: "Cek Nomor Aktif",
+    icon: Route,
+    question: "Apa itu pelacak nomor dan apa bedanya dengan GPS tracker?",
     answer:
-      "Layanan membantu memeriksa apakah nomor terdaftar di sistem HLR operator. Jika terdeteksi, kemungkinan besar kartu masih aktif atau pernah aktif. Sisa pulsa dan masa aktif detail tidak ditampilkan.",
+      "Pelacak nomor berbasis HLR membaca data registrasi nomor (operator dan wilayah). GPS tracker membaca posisi satelit perangkat yang dipasangi pelacak secara langsung. Keduanya berbeda fungsi.",
   },
   {
-    icon: Lock,
-    question: "Bukan Pelacak Real-Time",
+    icon: MapPin,
+    question: "Bagaimana cara cek posisi nomor HP?",
     answer:
-      "AlatLacak tidak menyediakan pelacakan GPS, pemantauan pergerakan, maupun lokasi real-time seseorang. Untuk perangkat milik sendiri, gunakan Find My Device (Android) atau Find My (iPhone). Untuk kendaraan atau aset, gunakan GPS tracker dengan izin pemilik.",
+      "Masukkan nomor di kolom cek. Hasilnya menampilkan operator dan wilayah asal registrasi. Jika posisi nomor di peta tampak tidak tepat, itu wajar karena titik hanya ilustrasi wilayah.",
   },
   {
-    icon: Database,
-    question: "Data yang Ditampilkan",
+    icon: MessageCircle,
+    question: "Bisakah lacak WA nomor seseorang?",
     answer:
-      "Hasil umumnya mencakup operator seluler, negara, status jaringan, dan perkiraan wilayah registrasi. Nama pemilik, alamat, dan koordinat akurat tidak ditampilkan.",
+      "Anda bisa memeriksa operator dan wilayah registrasi nomor yang dipakai WhatsApp. Lokasi akun WhatsApp atau posisi pengguna tidak bisa diketahui lewat nomor.",
   },
   {
-    icon: Signal,
-    question: "Operator yang Didukung",
+    icon: Smartphone,
+    question: "Bisakah lacak HP hilang lewat nomor?",
     answer:
-      "Sistem mengenali prefix Telkomsel (Halo, Simpati, Kartu AS), Indosat (IM3, Mentari), XL Axiata (XL, Axis), Three, dan Smartfren, termasuk sejumlah merek lama.",
+      "Tidak. Lewat nomor saja, posisi HP tidak bisa dilacak. Langkah yang efektif: aktifkan Find My Device (Android) atau Find My (iPhone) dari perangkat lain, minta operator memblokir SIM, lalu lapor ke polisi.",
   },
   {
-    icon: UserRoundCheck,
-    question: "Penggunaan yang Bertanggung Jawab",
+    icon: Hash,
+    question: "Bisakah lacak HP hilang lewat nomor atau IMEI?",
     answer:
-      "Layanan hanya memakai data teknis jaringan, bukan identitas pribadi. Gunakan untuk memverifikasi dan berhati-hati, bukan untuk mengintai orang lain, karena penyalahgunaan data dapat berurusan dengan hukum.",
+      "Pelacakan lewat IMEI tidak bisa dilakukan sendiri oleh pengguna umum. IMEI dipakai pihak berwenang dan operator, biasanya setelah ada laporan kehilangan. Simpan nomor IMEI (tekan *#06# atau lihat dus HP) dan lapor ke polisi serta operator.",
   },
   {
-    icon: Globe,
-    question: "Cakupan Nomor",
+    icon: Search,
+    question: "Apakah lacak lokasi nomor HLR bisa menunjukkan lokasi yang tepat?",
     answer:
-      "Saat ini hanya nomor Indonesia (+62) yang didukung, dengan format 08xx, 62xx, atau +62xx. Sistem disesuaikan dengan struktur operator lokal agar hasil lebih relevan.",
+      "Tidak. Lokasi dari HLR adalah wilayah registrasi atau area jaringan, bukan titik koordinat. Karena itu hasilnya cocok untuk verifikasi, bukan untuk menemukan seseorang.",
   },
   {
-    icon: BadgeDollarSign,
-    question: "Gratis dan Berbayar",
+    icon: ShieldAlert,
+    question: "Bagaimana cek lokasi nomor penipu?",
     answer:
-      "Penggunaan umum dapat diakses gratis. Untuk kebutuhan profesional atau pengecekan berulang dalam jumlah besar, tersedia layanan lanjutan dengan harga dalam rupiah.",
+      "Cek operator dan wilayah registrasi nomor, lalu bandingkan dengan klaim penelepon. Ketidaksesuaian bukan bukti penipuan, tetapi alasan untuk waspada. Jangan beri OTP, jangan klik tautan, hubungi kanal resmi, blokir, dan laporkan.",
   },
   {
-    icon: Users,
-    question: "Cocok untuk Siapa",
+    icon: PhoneOff,
+    question: "Bagaimana cek lokasi nomor tidak dikenal?",
     answer:
-      "Pelaku toko online, admin marketplace, tim customer support, dan individu yang ingin memverifikasi nomor sebelum menghubungi.",
+      "Masukkan nomor tersebut untuk melihat operator dan wilayah registrasinya. Jika masih ragu, jangan balas pesan atau mengangkat panggilan lanjutan, dan gunakan fitur blokir.",
   },
   {
-    icon: Undo2,
-    question: "Hasil Bisa Berubah",
+    icon: Landmark,
+    question: "Bagaimana cek rekening penipu?",
     answer:
-      "Data HLR dapat berubah bila nomor dipindahkan ke operator lain (porting) atau jaringan diperbarui, sehingga hasil bersifat informatif pada saat pengecekan.",
-  },
-  {
-    icon: HelpCircle,
-    question: "Jika Nomor Tidak Terdeteksi",
-    answer:
-      "Penyebab umum: format salah, nomor sudah tidak aktif, atau prefix belum didukung. Pastikan format 08xx, 62xx, atau +62xx sebelum mencoba lagi.",
-  },
-  {
-    icon: Code,
-    question: "API",
-    answer:
-      "Saat ini AlatLacak.com belum menyediakan API publik. Layanan hanya lewat antarmuka web demi keamanan dan stabilitas.",
+      "Fitur Cek Rekening Penipu di AlatLacak.com akan segera tersedia. Sampai itu hadir, gunakan kanal resmi pemerintah seperti cekrekening.id, dan laporkan nomor penipu lewat aduannomor.id. Cek ulang alamat resmi terbaru sebelum Anda menayangkannya.",
   },
 ];
 
@@ -119,23 +92,29 @@ const FAQ = () => {
     >
       <div className="max-w-(--breakpoint-lg)">
         <h2 className="text-3xl xs:text-4xl md:text-5xl leading-[1.15]! font-bold tracking-tight text-center">
-          Sudah Siap Untuk Memulai
+          FAQ: Lacak Nomor, Cek Posisi, dan Nomor Penipu
         </h2>
         <p className="mt-3 xs:text-lg text-center text-muted-foreground">
-          Beberapa pertanyaan, Layanan cek nomor HLR dan lokasi kartu SIM.
+          Pertanyaan seputar pelacakan nomor, cek posisi HLR, dan nomor penipu.
         </p>
 
         <div className="mt-12 grid md:grid-cols-2 bg-background rounded-xl overflow-hidden outline outline-[1px] outline-border outline-offset-[-1px]">
           {faq.map(({ question, answer, icon: Icon }) => (
-            <div key={question} className="border p-6 -mt-px -ml-px">
-              <div className="h-8 w-8 xs:h-10 xs:w-10 flex items-center justify-center rounded-full bg-accent">
-                <Icon className="h-4 w-4 xs:h-6 xs:w-6" />
-              </div>
-              <h3 className="mt-3 mb-2 flex items-start gap-2 text-lg xs:text-[1.35rem] font-semibold tracking-tight">
-                {question}
-              </h3>
-              <p className="text-sm xs:text-base">{answer}</p>
-            </div>
+            <details
+              key={question}
+              className="group border p-6 -mt-px -ml-px open:bg-accent/40"
+            >
+              <summary className="flex cursor-pointer list-none items-start gap-3 [&::-webkit-details-marker]:hidden">
+                <div className="h-8 w-8 xs:h-10 xs:w-10 shrink-0 flex items-center justify-center rounded-full bg-accent">
+                  <Icon className="h-4 w-4 xs:h-6 xs:w-6" />
+                </div>
+                <h3 className="flex-1 text-lg xs:text-[1.35rem] font-semibold tracking-tight">
+                  {question}
+                </h3>
+                <ChevronDown className="mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
+              </summary>
+              <p className="mt-3 pl-11 text-sm xs:text-base xs:pl-14">{answer}</p>
+            </details>
           ))}
         </div>
       </div>
