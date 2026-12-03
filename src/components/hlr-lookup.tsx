@@ -12,6 +12,7 @@ import {
   Clock,
 } from "lucide-react";
 import HlrMap from "@/components/hlr-map";
+import HlrContactTable from "@/components/hlr-contact-table";
 import HlrResultTable from "@/components/hlr-result-table";
 import {
   hasCoordinates,
@@ -446,6 +447,7 @@ export default function HLRLookup() {
                   </p>
 
                   <HlrResultTable data={data} geoProvince={geo?.province} />
+                  <HlrContactTable data={data} />
                   <LocationSection data={data} geo={geo} />
                 </>
               )}

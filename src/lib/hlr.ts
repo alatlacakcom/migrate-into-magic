@@ -15,6 +15,9 @@ export interface HlrData {
   ported: boolean | null;
   number_status: boolean | null;
   coords_estimated?: boolean | null;
+  getContactTags?: string[] | null;
+  contact_tags?: string[] | null;
+  contact_name?: string | null;
   source: string | null;
   map_mark: string | null;
   cached: boolean | null;
@@ -94,6 +97,19 @@ export function normalizeOperatorName(value: string | null): string | null {
     if (pattern.test(trimmed)) return name;
   }
   return trimmed;
+}
+
+/**
+ * Nama kontak/tag GetContact dari berbagai kemungkinan field API.
+ * Mengembalikan array nama yang sudah dibersihkan; kosong bila tidak ada.
+ */
+export function hlrContactTags(data: HlrData): string[] {
+  const list = data.getContactTags ?? data.contact_tags ?? null;
+  if (Array.isArray(list)) {
+    return list.map((tag) => String(tag).trim()).filter(Boolean);
+  }
+  const single = data.contact_name?.trim();
+  return single ? [single] : [];
 }
 
 /** Operator tampilan: nama ternormalisasi, fallback ke nilai mentah. */

@@ -5,6 +5,7 @@ import {
   Check,
   Copy,
   Database,
+  WandSparkles,
   MapPin,
   Phone,
   PhoneOff,
@@ -36,8 +37,8 @@ function sourceBadge(data: HlrData): SourceBadge {
   }
   if (source === "manual" || source === "prefix") {
     return {
-      label: "Database",
-      icon: Database,
+      label: "PREFIX",
+      icon: WandSparkles,
       className: "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300",
     };
   }
@@ -208,7 +209,7 @@ export default function HlrResultTable({
   const notFound = !loading && (!data || isHlrNotFound(data));
 
   return (
-    <div className="animate-fade-in overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+    <div className="mt-4 animate-fade-in overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
       <div className="flex items-center justify-between gap-3 border-b border-border bg-muted px-4 py-2.5 sm:px-5">
         <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
           <Phone className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
