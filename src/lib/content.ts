@@ -1,5 +1,12 @@
+import { existsSync } from "node:fs";
 import { getCollection, type CollectionEntry } from "astro:content";
 import type { Locale, Post } from "@/lib/posts";
+
+// Generated OG/thumbnail assets live in /public; posts without a generated
+// file fall back to the default assets so cards and og:image never 404.
+function assetOrDefault(path: string, fallback: string): string {
+  return existsSync(`public${path}`) ? path : fallback;
+}
 
 function parseId(id: string): { slug: string; lang: Locale } {
   const m = id.match(/\.(id|en)$/);
@@ -38,8 +45,8 @@ export function toPost(entry: CollectionEntry<"blog">): Post {
     excerpt: entry.data.excerpt ?? "",
     words: countWords(entry.body),
     thumbnail: entry.data.thumbnail,
-    thumb: entry.data.thumbnail ?? generatedThumb,
-    ogImage: entry.data.thumbnail ?? generatedOg,
+    thumb: entry.data.thumbnail ?? assetOrDefault(generatedThumb, "/thumb/default.webp"),
+    ogImage: entry.data.thumbnail ?? assetOrDefault(generatedOg, "/og/default.png"),
     draft: entry.data.draft === true,
   };
 }

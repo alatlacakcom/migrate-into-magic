@@ -25,8 +25,7 @@ interface Props {
 
 const { latestPosts, indexEntry } = Astro.props;
 
-const siteName =
-  indexEntry?.data.title ?? "Lacak Nomor HP | Cek Posisi HLR Lookup dengan AlatLacak.com";
+const siteName = "AlatLacak";
 const siteDescription =
   indexEntry?.data.description ??
   "Lacak nomor HP semua operator. Cek lokasi HLR, kode area, dan provider dengan mudah melacak SIM dengan cepat, akurat, dan gratis!";
@@ -48,6 +47,13 @@ const jsonLd = {
       "@id": `${SITE_URL}/#organization`,
       name: "AlatLacak",
       url: SITE_URL,
+      sameAs: [
+        "https://x.com/alatlacak",
+        "https://www.tiktok.com/@alatlacak",
+        "https://instagram.com/alatlacak",
+        "https://github.com/alatlacakdotcom",
+        "https://www.twitch.tv/alatlacak",
+      ],
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}/logo.png`,

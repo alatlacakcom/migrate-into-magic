@@ -18,6 +18,8 @@ export const GET: APIRoute = async () => {
 
 AlatLacak membantu memverifikasi nomor tak dikenal: mengenali operator (Telkomsel, Indosat, XL, Axis, Tri), kode area, dan perkiraan lokasi registrasi SIM. Mendukung format 08xxxx, 62xxxx, dan +62xxxx. Bahasa: Bahasa Indonesia.
 
+Fitur: tabel Informasi Nomor (operator, status aktif, kab/kota, provinsi, negara, SIM card), peta ilustrasi wilayah registrasi, dan deteksi status nomor aktif. Hanya nomor Indonesia (+62). Tidak menampilkan nama pemilik, alamat, atau lokasi real-time. Belum ada API publik.
+
 ## Halaman Utama
 
 - [Beranda](${SITE_URL}/): Cek asal operator dan perkiraan lokasi registrasi nomor HP.
