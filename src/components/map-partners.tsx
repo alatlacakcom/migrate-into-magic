@@ -1,22 +1,31 @@
 import {
-  siMapbox, siOpenstreetmap, siGooglemaps, siLeaflet, siHere, siOpenlayers,
-  siCesium, siMaplibre, siQgis, siArcgis, siTomtom, siFoursquare, siCarto, siMapillary,
+  siMapbox, siOpenstreetmap, siGooglemaps, siLeaflet,
 } from "simple-icons";
 
 const brands = [
-  siMapbox, siOpenstreetmap, siGooglemaps, siLeaflet, siHere, siOpenlayers, siCesium,
-  siMaplibre, siQgis, siArcgis, siTomtom, siFoursquare, siCarto, siMapillary,
+  { icon: siMapbox, title: "Mapbox", url: "https://www.mapbox.com/maps" },
+  { icon: siOpenstreetmap, title: "OpenStreetMap", url: "https://wiki.openstreetmap.org/wiki/API" },
+  { icon: siGooglemaps, title: "Google Maps", url: "https://developers.google.com/maps" },
+  { icon: siLeaflet, title: "Leaflet", url: "https://leafletjs.com" },
 ];
 
 function Row({ hidden }: { hidden?: boolean }) {
   return (
     <ul className="flex shrink-0 items-center gap-10 pr-10" aria-hidden={hidden || undefined}>
-      {brands.map((b) => (
-        <li key={b.slug} className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground">
-          <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6" role="img" aria-label={hidden ? undefined : b.title}>
-            <path d={b.path} />
-          </svg>
-          <span className="whitespace-nowrap text-sm font-medium">{b.title}</span>
+      {brands.map(({ icon: b, title, url }) => (
+        <li key={b.slug}>
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+            aria-label={`Dokumentasi API ${title}`}
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6" role="img" aria-label={hidden ? undefined : b.title}>
+              <path d={b.path} />
+            </svg>
+            <span className="whitespace-nowrap text-sm font-medium">{title}</span>
+          </a>
         </li>
       ))}
     </ul>
