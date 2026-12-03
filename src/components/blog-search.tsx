@@ -64,7 +64,7 @@ function BlogCard({ post }: { post: Post }) {
       <div className="aspect-video w-full shrink-0 overflow-hidden border-b border-border/60 bg-muted">
         <img
           src={post.thumb}
-          alt=""
+          alt={post.title}
           width="1200"
           height="675"
           loading="lazy"

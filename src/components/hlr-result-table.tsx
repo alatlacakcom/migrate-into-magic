@@ -30,8 +30,8 @@ function sourceBadge(data: HlrData): SourceBadge {
   const source = data.source?.trim().toLowerCase();
   if (source === "ceebydith") {
     return {
-      label: "Data live",
-      icon: MapPin,
+      label: "Live Prefix",
+      icon: WandSparkles,
       className: "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300",
     };
   }
@@ -52,8 +52,8 @@ function sourceBadge(data: HlrData): SourceBadge {
   const mark = hlrMapMark(data);
   if (mark === "📍") {
     return {
-      label: "Data live",
-      icon: MapPin,
+      label: "Live Prefix",
+      icon: WandSparkles,
       className: "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300",
     };
   }
