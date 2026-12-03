@@ -37,6 +37,7 @@ export default function Marquee({
           <div
             key={i}
             aria-hidden={i > 0 || undefined}
+            inert={i > 0 || undefined}
             className={cn("flex shrink-0 justify-around [gap:var(--gap)]", {
               "animate-marquee flex-row motion-reduce:animate-none": !vertical,
               "animate-marquee-vertical flex-col motion-reduce:animate-none": vertical,
