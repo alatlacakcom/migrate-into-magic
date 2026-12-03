@@ -11,6 +11,7 @@ import {
   Loader2,
   Clock,
 } from "lucide-react";
+import AITextLoading from "@/components/ai-text-loading";
 import HlrMap from "@/components/hlr-map";
 import HlrContactTable from "@/components/hlr-contact-table";
 import HlrResultTable from "@/components/hlr-result-table";
@@ -35,58 +36,22 @@ const COOLDOWN_SECONDS = 3;
 const RATE_LIMIT_FALLBACK_SECONDS = 30;
 
 const THINKING_STEPS = [
-  "Menerima permintaan",
-  "Menghubungi sumber data",
-  "Menormalkan data",
-  "Mengumpulkan lokasi",
+  "Menerima permintaan...",
+  "Menghubungi sumber data...",
+  "Menormalkan data...",
+  "Mengumpulkan lokasi...",
 ];
 
-function ThinkingDots() {
-  return (
-    <span className="inline-flex items-center gap-1" aria-hidden="true">
-      {[0, 1, 2].map((i) => (
-        <span
-          key={i}
-          className="h-1.5 w-1.5 animate-bounce rounded-full bg-blue-500"
-          style={{ animationDelay: `${i * 150}ms` }}
-        />
-      ))}
-    </span>
-  );
-}
-
 function ThinkingIndicator() {
-  const [step, setStep] = useState(0);
-  const [elapsed, setElapsed] = useState(0);
-
-  useEffect(() => {
-    const stepId = window.setInterval(
-      () => setStep((value) => (value + 1) % THINKING_STEPS.length),
-      2200,
-    );
-    const startedAt = Date.now();
-    const timeId = window.setInterval(() => {
-      setElapsed(Math.floor((Date.now() - startedAt) / 1000));
-    }, 1000);
-    return () => {
-      window.clearInterval(stepId);
-      window.clearInterval(timeId);
-    };
-  }, []);
-
-  const minutes = Math.floor(elapsed / 60);
-  const seconds = elapsed % 60;
-  const elapsedLabel = minutes > 0 ? `${minutes}:${String(seconds).padStart(2, "0")}` : `${seconds}s`;
-
   return (
-    <div className="mt-2 flex flex-col gap-1.5" aria-live="polite">
-      <p className="flex items-center gap-2 text-sm text-foreground/90">
-        <ThinkingDots />
-        <span key={step} className="animate-fade-in">
-          {THINKING_STEPS[step]}
-        </span>
-      </p>
-      <p className="text-xs text-muted-foreground">{elapsedLabel}</p>
+    <div className="mt-2">
+      <AITextLoading
+        texts={THINKING_STEPS}
+        interval={2400}
+        label="Menganalisis nomor"
+        showElapsed
+        className="justify-start gap-2 text-base font-medium text-foreground/90"
+      />
     </div>
   );
 }
