@@ -9,9 +9,9 @@ const brands = [
   { icon: siLeaflet, title: "Leaflet", url: "https://leafletjs.com" },
 ];
 
-function Row({ hidden }: { hidden?: boolean }) {
+function Row() {
   return (
-    <ul className="flex shrink-0 items-center gap-10 pr-10" aria-hidden={hidden || undefined}>
+    <ul className="flex shrink-0 items-center justify-center gap-10 px-10">
       {brands.map(({ icon: b, title, url }) => (
         <li key={b.slug}>
           <a
@@ -21,7 +21,7 @@ function Row({ hidden }: { hidden?: boolean }) {
             className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
             aria-label={`Dokumentasi API ${title}`}
           >
-            <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6" role="img" aria-label={hidden ? undefined : b.title}>
+            <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6" role="img" aria-label={b.title}>
               <path d={b.path} />
             </svg>
             <span className="whitespace-nowrap text-sm font-medium">{title}</span>
@@ -41,11 +41,8 @@ export default function MapPartners() {
           Map technology using
         </h2>
       </div>
-      <div className="marquee mt-10 overflow-hidden">
-        <div className="marquee-track flex w-max">
-          <Row />
-          <Row hidden />
-        </div>
+      <div className="mt-10 flex justify-center px-6">
+        <Row />
       </div>
     </section>
   );
