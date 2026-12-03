@@ -11,7 +11,7 @@ const brands = [
 
 function Row() {
   return (
-    <ul className="flex shrink-0 items-center justify-center gap-10 px-10">
+    <ul className="grid w-full grid-cols-2 place-items-center gap-x-6 gap-y-5 px-2 sm:flex sm:w-auto sm:flex-wrap sm:justify-center sm:gap-x-12 sm:px-0">
       {brands.map(({ icon: b, title, url }) => (
         <li key={b.slug}>
           <a
@@ -41,7 +41,7 @@ export default function MapPartners() {
           Map technology using
         </h2>
       </div>
-      <div className="mt-10 flex justify-center px-6">
+      <div className="mt-10 px-6">
         <Row />
       </div>
     </section>
