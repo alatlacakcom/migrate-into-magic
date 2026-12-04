@@ -182,15 +182,15 @@ export default function YouTubeTable({ data, lang = "id" }: YouTubeTableProps) {
                   <section className="mt-3">
                     <ul className="grid grid-cols-3 gap-2 list-none p-0 m-0 !pl-0 !mb-0">
                       <li className="rounded-lg bg-gray-100 dark:bg-white/5 px-3 py-2 text-center">
-                        <p className="text-[10px] text-muted-foreground mb-0.5">{t.subscribers}</p>
+                        <p className="text-[10px] text-gray-600 dark:text-gray-400 mb-0.5">{t.subscribers}</p>
                         <p className="text-gray-900 dark:text-white font-medium text-sm">{formatMetric(record.followers_count ?? record.subscribers_count)}</p>
                       </li>
                       <li className="rounded-lg bg-gray-100 dark:bg-white/5 px-3 py-2 text-center">
-                        <p className="text-[10px] text-muted-foreground mb-0.5">{t.views}</p>
+                        <p className="text-[10px] text-gray-600 dark:text-gray-400 mb-0.5">{t.views}</p>
                         <p className="text-gray-900 dark:text-white font-medium text-sm">{formatMetric(record.views_count)}</p>
                       </li>
                       <li className="rounded-lg bg-gray-100 dark:bg-white/5 px-3 py-2 text-center">
-                        <p className="text-[10px] text-muted-foreground mb-0.5">{t.videos}</p>
+                        <p className="text-[10px] text-gray-600 dark:text-gray-400 mb-0.5">{t.videos}</p>
                         <p className="text-gray-900 dark:text-white font-medium text-sm">{formatMetric(record.videos_count)}</p>
                       </li>
                     </ul>

@@ -186,15 +186,15 @@ export default function TikTokTableFromJson({ data, lang = 'id' }: TikTokTableFr
                 <section className="mt-3">
                   <ul className="not-prose grid grid-cols-3 gap-2 list-none p-0 m-0 !pl-0 !mb-0">
                     <li className="rounded-lg bg-gray-100 dark:bg-white/5 px-3 py-2 text-center">
-                      <p className="text-[10px] text-muted-foreground mb-0.5">{t.followers}</p>
+                      <p className="text-[10px] text-gray-600 dark:text-gray-400 mb-0.5">{t.followers}</p>
                       <p className="text-gray-900 dark:text-white font-medium text-sm">{formatMetric(record.followers_count)}</p>
                     </li>
                     <li className="rounded-lg bg-gray-100 dark:bg-white/5 px-3 py-2 text-center">
-                      <p className="text-[10px] text-muted-foreground mb-0.5">{t.following}</p>
+                      <p className="text-[10px] text-gray-600 dark:text-gray-400 mb-0.5">{t.following}</p>
                       <p className="text-gray-900 dark:text-white font-medium text-sm">{formatMetric(record.following_count)}</p>
                     </li>
                     <li className="rounded-lg bg-gray-100 dark:bg-white/5 px-3 py-2 text-center">
-                      <p className="text-[10px] text-muted-foreground mb-0.5">{t.likes}</p>
+                      <p className="text-[10px] text-gray-600 dark:text-gray-400 mb-0.5">{t.likes}</p>
                       <p className="text-gray-900 dark:text-white font-medium text-sm">{formatMetric(record.likes_count)}</p>
                     </li>
                   </ul>
