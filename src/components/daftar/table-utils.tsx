@@ -33,17 +33,20 @@ export function makeProfileImage(
     "inline-flex items-center justify-center rounded-full overflow-hidden bg-muted/50 " +
     (withRing ? "shadow-[0_0_0_2px_" + ringColor + "]" : "");
 
-  if (!src) {
+  const cleanSrc = typeof src === "string" ? src.trim() : "";
+  const cleanAlt = typeof alt === "string" ? alt.trim() : "";
+
+  if (!cleanSrc) {
     return (
       <div className={profileClassName} style={style}>
-        <span className="text-xs">?</span>
+        <span className="text-xs" aria-hidden="true">?</span>
       </div>
     );
   }
   // Normalize relative local paths to start with `/` so browser resolves from site root
-  let resolvedSrc = src;
+  let resolvedSrc = cleanSrc;
   try {
-    const s = String(src);
+    const s = cleanSrc;
     if (!/^https?:\/\//i.test(s) && !s.startsWith("/") && !s.startsWith("data:")) {
       resolvedSrc = "/" + s.replace(/^\/+/, "");
     }
@@ -56,7 +59,7 @@ export function makeProfileImage(
     <div className={profileClassName} style={{ ...style, marginBottom: 0 }}>
       <img
         src={resolvedSrc}
-        alt={alt || "profile"}
+        alt={cleanAlt || "Foto profil"}
         loading="lazy"
         width={sizePx}
         height={sizePx}

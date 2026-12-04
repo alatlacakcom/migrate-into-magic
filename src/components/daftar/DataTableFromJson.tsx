@@ -1,9 +1,9 @@
 "use client";
 
 import React, { Suspense } from "react";
-import YouTubeTable from "@/components/tables/YouTubeTable";
-import TikTokTableFromJson from "@/components/tables/TikTokTableFromJson";
-import InstagramTableFromJson from "@/components/tables/InstagramTableFromJson";
+import YouTubeTable from "./YouTubeTable";
+import TikTokTableFromJson from "./TikTokTable";
+import InstagramTableFromJson from "./InstagramTable";
 import tiktok from "@/data/100-tiktok-indonesia.json";
 import youtube from "@/data/100-youtube-indonesia.json";
 import instagram from "@/data/100-instagram-indonesia.json";

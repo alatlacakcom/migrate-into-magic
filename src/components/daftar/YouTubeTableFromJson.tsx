@@ -1,6 +1,6 @@
 "use client";
 
-import YouTubeTable from "@/components/tables/YouTubeTable";
+import YouTubeTable from "./YouTubeTable";
 import youtube from "@/data/100-youtube-indonesia.json";
 
 type DatasetKey = "youtube";

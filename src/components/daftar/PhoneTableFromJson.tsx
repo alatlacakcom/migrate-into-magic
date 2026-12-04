@@ -1,6 +1,6 @@
 "use client";
 
-import PhoneTable from "@/components/PhoneTable";
+import PhoneTable from "./PhoneTable";
 import samsung from "@/data/samsung.json";
 
 type DatasetKey = "samsung";

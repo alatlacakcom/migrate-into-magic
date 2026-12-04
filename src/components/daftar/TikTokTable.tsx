@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
-import { formatMetric, makeProfileImage } from "@/components/tables/table-utils";
+import { formatMetric, makeProfileImage } from "./table-utils";
 
 export interface TikTokRecord {
   image?: string | null;
@@ -171,14 +171,14 @@ export default function TikTokTableFromJson({ data, lang = 'id' }: TikTokTableFr
                           {record.name ? `@${record.name}` : "-"}
                         </span>
                       </div>
-                      <div className="text-[11px] text-gray-500 dark:text-gray-400 mt-1 flex flex-wrap gap-x-3 gap-y-1">
+                      <div className="text-[11px] text-muted-foreground mt-1 flex flex-wrap gap-x-3 gap-y-1">
                         <span>👥 {formatMetric(record.followers_count)} {t.followers.toLowerCase()}</span>
                         <span>❤️ {formatMetric(record.likes_count)} {t.likes.toLowerCase()}</span>
                       </div>
                     </div>
                   </div>
                   <aside className="text-right shrink-0">
-                    <div className="text-[11px] text-gray-500 dark:text-gray-400">{t.followers}</div>
+                    <div className="text-[11px] text-muted-foreground">{t.followers}</div>
                     <div className="font-semibold text-gray-900 dark:text-white text-sm leading-5">{formatMetric(record.followers_count)}</div>
                   </aside>
                 </header>
@@ -186,15 +186,15 @@ export default function TikTokTableFromJson({ data, lang = 'id' }: TikTokTableFr
                 <section className="mt-3">
                   <ul className="not-prose grid grid-cols-3 gap-2 list-none p-0 m-0 !pl-0 !mb-0">
                     <li className="rounded-lg bg-gray-100 dark:bg-white/5 px-3 py-2 text-center">
-                      <p className="text-[10px] text-gray-500 dark:text-gray-400 mb-0.5">{t.followers}</p>
+                      <p className="text-[10px] text-muted-foreground mb-0.5">{t.followers}</p>
                       <p className="text-gray-900 dark:text-white font-medium text-sm">{formatMetric(record.followers_count)}</p>
                     </li>
                     <li className="rounded-lg bg-gray-100 dark:bg-white/5 px-3 py-2 text-center">
-                      <p className="text-[10px] text-gray-500 dark:text-gray-400 mb-0.5">{t.following}</p>
+                      <p className="text-[10px] text-muted-foreground mb-0.5">{t.following}</p>
                       <p className="text-gray-900 dark:text-white font-medium text-sm">{formatMetric(record.following_count)}</p>
                     </li>
                     <li className="rounded-lg bg-gray-100 dark:bg-white/5 px-3 py-2 text-center">
-                      <p className="text-[10px] text-gray-500 dark:text-gray-400 mb-0.5">{t.likes}</p>
+                      <p className="text-[10px] text-muted-foreground mb-0.5">{t.likes}</p>
                       <p className="text-gray-900 dark:text-white font-medium text-sm">{formatMetric(record.likes_count)}</p>
                     </li>
                   </ul>

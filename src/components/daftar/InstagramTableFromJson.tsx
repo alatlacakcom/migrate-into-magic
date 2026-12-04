@@ -1,6 +1,6 @@
 "use client";
 
-import InstagramTableFromJsonTable from "@/components/tables/InstagramTableFromJson";
+import InstagramTableFromJsonTable from "./InstagramTable";
 import instagram from "@/data/100-instagram-indonesia.json";
 
 type DatasetKey = "instagram";

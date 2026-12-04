@@ -1,5 +1,5 @@
 import React from "react";
-import TikTokTableFromJsonTable from "@/components/tables/TikTokTableFromJson";
+import TikTokTableFromJsonTable from "./TikTokTable";
 import bdBangladesh from "@/data/tiktok/tiktok-bangladesh-2025-10-28.json";
 import brBrazil from "@/data/tiktok/tiktok-brasil-2025-10-28.json";
 import egEgypt from "@/data/tiktok/tiktok-egypt-2025-10-28.json";
@@ -14,7 +14,7 @@ import usUsa from "@/data/tiktok/tiktok-usa-2025-10-29.json";
 import vnVietnam from "@/data/tiktok/tiktok-vietnam-2025-10-29.json";
 import idData from "@/data/100-tiktok-indonesia.json";
 
-import type { TikTokRecord } from "@/components/tables/TikTokTableFromJson";
+import type { TikTokRecord } from "./TikTokTable";
 
 type DatasetKey = 
   | "bangladesh" 
